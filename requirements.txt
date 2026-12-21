@@ -1,0 +1,23 @@
+# Sleep-algorithms (SCA-FBTS) runtime dependencies
+# Verified versions from the Windows dev environment.
+# On Linux with a GPU, install torch/torchaudio matching your CUDA first, e.g.:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+# then `pip install -r requirements.txt` (skip the commented torch lines below).
+
+numpy==2.3.5
+scipy==1.16.3
+pandas==2.3.3
+scikit-learn==1.7.2
+matplotlib==3.10.7
+seaborn==0.13.2
+statsmodels==0.14.5
+joblib==1.5.2
+tqdm==4.67.1
+
+mne==1.11.0
+pyriemann==0.12
+skorch==1.4.0
+
+# NOTE: braindecode 1.7.0 requires torch; the project code expects the
+# EEGNetv4-compatible API (braindecode >= 1.x renamed it to EEGNet).
+braindecode==1.7.0

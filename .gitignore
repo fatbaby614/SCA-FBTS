@@ -1,0 +1,22 @@
+# Public content of https://github.com/fatbaby614/SCA-FBTS = code/ + docs
+# (Data availability statement in the BRB manuscript).
+backup/*.zip
+__pycache__/
+*.pyc
+*.log
+
+# Local data and outputs (not part of the public release)
+data/
+outputs/
+results/
+.mne_home/
+.sandbox_home/
+.codewhale/
+
+# Manuscript drafts and personal notes
+paper/
+literature/
+drafts/
+
+# Tooling directories
+.trae/
