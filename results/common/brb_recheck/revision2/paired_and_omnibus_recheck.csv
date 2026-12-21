@@ -1,0 +1,49 @@
+dataset,metric,test,comparator_in_archive,n_subjects,statistic,p_raw,source
+DREAMS,accuracy,Friedman_main,all,27,101.65056254136326,1.1352089578881456e-19,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,accuracy,Wilcoxon_vs_SCA-FBTS,TinySleepNet,27,103.0,0.038534119725227356,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,accuracy,Wilcoxon_vs_SCA-FBTS,DeepSleepNet,27,166.0,0.594396710395813,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,accuracy,Wilcoxon_vs_SCA-FBTS,SSC-SleepNet,27,125.0,0.12860044836997986,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,accuracy,Wilcoxon_vs_SCA-FBTS,HandcraftedFeatures+RF,27,163.0,0.7508834218468307,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,accuracy,Wilcoxon_vs_SCA-FBTS,RiemannTangentSpace,27,1.0,2.9802322387695312e-08,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,accuracy,Wilcoxon_vs_SCA-FBTS,MDM,27,0.0,1.4901161193847656e-08,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,macro_f1,Friedman_main,all,27,110.15873015873012,1.8882084320521204e-21,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,macro_f1,Wilcoxon_vs_SCA-FBTS,TinySleepNet,27,57.0,0.0009199380874633789,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,macro_f1,Wilcoxon_vs_SCA-FBTS,DeepSleepNet,27,179.0,0.82233826816082,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,macro_f1,Wilcoxon_vs_SCA-FBTS,SSC-SleepNet,27,182.0,0.8779177963733673,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,macro_f1,Wilcoxon_vs_SCA-FBTS,HandcraftedFeatures+RF,27,176.0,0.7676084339618683,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,macro_f1,Wilcoxon_vs_SCA-FBTS,RiemannTangentSpace,27,0.0,1.4901161193847656e-08,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,macro_f1,Wilcoxon_vs_SCA-FBTS,MDM,27,0.0,1.4901161193847656e-08,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+DREAMS,kappa,Friedman_main,all,27,99.5079365079365,3.1783718700757746e-19,results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv
+ISRUC,accuracy,Friedman_main,all,39,138.4537121906508,2.1243345201145856e-27,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,accuracy,Wilcoxon_vs_SCA-FBTS,TinySleepNet,39,379.0,0.8848204766291019,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,accuracy,Wilcoxon_vs_SCA-FBTS,DeepSleepNet,39,210.0,0.011108367369160987,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,accuracy,Wilcoxon_vs_SCA-FBTS,SSC-SleepNet,39,208.0,0.01019509580146405,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,accuracy,Wilcoxon_vs_SCA-FBTS,HandcraftedFeatures+RF,39,296.0,0.19423144303436857,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,accuracy,Wilcoxon_vs_SCA-FBTS,RiemannTangentSpace,39,0.0,3.637978807091713e-12,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,accuracy,Wilcoxon_vs_SCA-FBTS,MDM,39,0.0,3.637978807091713e-12,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,macro_f1,Friedman_main,all,39,146.72527472527486,3.8086364388614415e-29,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,macro_f1,Wilcoxon_vs_SCA-FBTS,TinySleepNet,39,314.0,0.29561767606355716,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,macro_f1,Wilcoxon_vs_SCA-FBTS,DeepSleepNet,39,193.0,0.005187311820918694,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,macro_f1,Wilcoxon_vs_SCA-FBTS,SSC-SleepNet,39,229.0,0.02392708400657284,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,macro_f1,Wilcoxon_vs_SCA-FBTS,HandcraftedFeatures+RF,39,216.0,0.014285169563663658,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,macro_f1,Wilcoxon_vs_SCA-FBTS,RiemannTangentSpace,39,0.0,3.637978807091713e-12,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,macro_f1,Wilcoxon_vs_SCA-FBTS,MDM,39,0.0,3.637978807091713e-12,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+ISRUC,kappa,Friedman_main,all,39,139.83516483516496,1.0857853077585685e-27,results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv
+Sleep-EDF,accuracy,Friedman_old_seven_fair_rows,all,72,348.07293475564353,4.0009564721554273e-72,results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,accuracy,Friedman_main,all,72,349.1416521954851,2.359078120527484e-72,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,accuracy,Wilcoxon_vs_SCA-FBTS,TinySleepNet,72,169.0,1.3153268204551587e-10,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,accuracy,Wilcoxon_vs_SCA-FBTS,DeepSleepNet,72,1162.0,0.39367183184290855,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,accuracy,Wilcoxon_vs_SCA-FBTS,SSC-SleepNet,72,538.0,1.3326500425290512e-05,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,accuracy,Wilcoxon_vs_SCA-FBTS,HandcraftedFeatures+RF,72,1215.0,0.5785132859693987,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,accuracy,Wilcoxon_vs_SCA-FBTS,RiemannTangentSpace,72,40.0,1.307272010848233e-12,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,accuracy,Wilcoxon_vs_SCA-FBTS,MDM,72,1.0,1.730074612761643e-13,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,macro_f1,Friedman_old_seven_fair_rows,all,72,323.95833333333303,5.978500545923263e-67,results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,macro_f1,Friedman_main,all,72,329.625,3.639661846521062e-68,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,macro_f1,Wilcoxon_vs_SCA-FBTS,TinySleepNet,72,290.0,9.11774471198837e-09,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,macro_f1,Wilcoxon_vs_SCA-FBTS,DeepSleepNet,72,622.0,0.00010305173511125969,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,macro_f1,Wilcoxon_vs_SCA-FBTS,SSC-SleepNet,72,1156.0,0.3752686739199397,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,macro_f1,Wilcoxon_vs_SCA-FBTS,HandcraftedFeatures+RF,72,809.0,0.004598296942162816,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,macro_f1,Wilcoxon_vs_SCA-FBTS,RiemannTangentSpace,72,9.0,2.420182463510591e-13,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,macro_f1,Wilcoxon_vs_SCA-FBTS,MDM,72,6.0,2.1344217428148756e-13,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,kappa,Friedman_old_seven_fair_rows,all,72,350.5059523809523,1.2018669866243048e-72,results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv
+Sleep-EDF,kappa,Friedman_main,all,72,351.9166666666665,5.984015365507135e-73,results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv + deep rows of results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv

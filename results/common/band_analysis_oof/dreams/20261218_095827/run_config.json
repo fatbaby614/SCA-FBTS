@@ -1,0 +1,64 @@
+{
+  "dataset": "dreams",
+  "data_path": "/mnt/data1/home/tanhuang/datasets/DREAMS/DatabasePatients",
+  "subjects": "all",
+  "n_folds": 5,
+  "n_subjects": 27,
+  "n_epochs": 28075,
+  "n_channels": 2,
+  "n_times": 3000,
+  "class_counts": {
+    "0": 7377,
+    "1": 2276,
+    "2": 13175,
+    "3": 2214,
+    "4": 3033
+  },
+  "bands": [
+    [
+      0.5,
+      4,
+      "delta"
+    ],
+    [
+      4,
+      6,
+      "low_theta"
+    ],
+    [
+      6,
+      8,
+      "high_theta"
+    ],
+    [
+      8,
+      10,
+      "low_alpha"
+    ],
+    [
+      10,
+      12,
+      "high_alpha"
+    ],
+    [
+      12,
+      14,
+      "sigma"
+    ],
+    [
+      14,
+      20,
+      "low_beta"
+    ],
+    [
+      20,
+      30,
+      "high_beta"
+    ]
+  ],
+  "classifier": "svm",
+  "temporal_smoothing": true,
+  "smoothing_window": 3,
+  "git_hash": "unknown",
+  "timestamp": "20261218_095827"
+}

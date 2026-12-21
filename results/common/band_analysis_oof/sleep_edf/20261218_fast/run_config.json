@@ -1,0 +1,66 @@
+{
+  "dataset": "sleep_edf",
+  "data_path": "/mnt/data1/home/tanhuang/datasets/sleep-edf-database-expanded-1.0.0",
+  "subjects": "0~77",
+  "n_folds": 5,
+  "n_subjects": 72,
+  "n_epochs": 166513,
+  "class_counts": {
+    "0": 52048,
+    "1": 17952,
+    "2": 60809,
+    "3": 13039,
+    "4": 22665
+  },
+  "classifier": "svm",
+  "temporal_smoothing": true,
+  "smoothing_window": 3,
+  "git_hash": "unknown",
+  "timestamp": "20261219_050303",
+  "runner": "run_band_contribution_fast.py",
+  "cov_cache": "results/common/band_analysis_oof/sleep_edf/cov_cache_20261218_fast.npz",
+  "n_channels": 2,
+  "n_times": 3000,
+  "bands": [
+    [
+      0.5,
+      4,
+      "delta"
+    ],
+    [
+      4,
+      6,
+      "low_theta"
+    ],
+    [
+      6,
+      8,
+      "high_theta"
+    ],
+    [
+      8,
+      10,
+      "low_alpha"
+    ],
+    [
+      10,
+      12,
+      "high_alpha"
+    ],
+    [
+      12,
+      14,
+      "sigma"
+    ],
+    [
+      14,
+      20,
+      "low_beta"
+    ],
+    [
+      20,
+      30,
+      "high_beta"
+    ]
+  ]
+}

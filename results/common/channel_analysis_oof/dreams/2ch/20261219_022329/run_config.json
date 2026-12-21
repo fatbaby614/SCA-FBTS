@@ -1,0 +1,25 @@
+{
+  "dataset": "dreams",
+  "data_path": "/mnt/data1/home/tanhuang/datasets/DREAMS/DatabasePatients",
+  "subjects": "all",
+  "select_n_channels": 2,
+  "channel_names": [
+    "FP1-A2",
+    "CZ-A1"
+  ],
+  "n_folds": 5,
+  "n_subjects": 27,
+  "n_epochs": 28075,
+  "class_counts": {
+    "0": 7377,
+    "1": 2276,
+    "2": 13175,
+    "3": 2214,
+    "4": 3033
+  },
+  "classifier": "svm",
+  "temporal_smoothing": true,
+  "smoothing_window": 3,
+  "git_hash": "unknown",
+  "timestamp": "20261219_022329"
+}

@@ -1,0 +1,29 @@
+{
+  "dataset": "isruc",
+  "data_path": "/mnt/data1/home/tanhuang/datasets/ISRUC-SLEEP",
+  "subjects": "1~40",
+  "select_n_channels": 6,
+  "channel_names": [
+    "F3-A2",
+    "F4-A1",
+    "C3-A2",
+    "C4-A1",
+    "O1-A2",
+    "O2-A1"
+  ],
+  "n_folds": 5,
+  "n_subjects": 39,
+  "n_epochs": 35366,
+  "class_counts": {
+    "0": 10349,
+    "1": 4594,
+    "2": 9813,
+    "3": 5878,
+    "4": 4732
+  },
+  "classifier": "svm",
+  "temporal_smoothing": true,
+  "smoothing_window": 3,
+  "git_hash": "unknown",
+  "timestamp": "20261218_162957"
+}

@@ -1177,7 +1177,10 @@ def plot_per_stage_f1_scores(results_df, algorithm_names=None, save_path=None, f
                     y_true_binary = (np.array(y_true) == stage).astype(int)
                     y_pred_binary = (np.array(y_pred) == stage).astype(int)
                     
-                    if np.sum(y_true_binary) > 0 and np.sum(y_pred_binary) > 0:
+                    # [2026-12-21] 修复：原条件 `and np.sum(y_pred_binary) > 0` 会跳过
+                    # "该折未预测出该阶段" 的折（如 ISRUC MDM 未预测出 N1 的两折），
+                    # 使均值偏高（0.57% → 正确 0.34%）。只按参考侧是否存在该阶段计入。
+                    if np.sum(y_true_binary) > 0:
                         f1 = f1_score(y_true_binary, y_pred_binary, zero_division=0)
                         per_stage_f1[algo_name][stage].append(f1)
             except Exception as e:
@@ -1300,7 +1303,8 @@ def generate_per_stage_f1_table(results_df, algorithm_names=None):
                     y_true_binary = (np.array(y_true) == stage).astype(int)
                     y_pred_binary = (np.array(y_pred) == stage).astype(int)
                     
-                    if np.sum(y_true_binary) > 0 and np.sum(y_pred_binary) > 0:
+                    # [2026-12-21] 与 plot_per_stage_f1_scores 同步修复跳折 bug（见上）。
+                    if np.sum(y_true_binary) > 0:
                         f1 = f1_score(y_true_binary, y_pred_binary, zero_division=0)
                         per_stage_f1[algo_name][stage].append(f1)
             except Exception:

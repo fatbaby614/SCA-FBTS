@@ -1,0 +1,8 @@
+Algorithm,Accuracy (%),Kappa,Macro-F1,Training Time (s),Inference Time (ms),Model Size (MB)
+SCA-FBTS,76.627,0.679,0.697,3139.041,9.615,13.616
+SSC-SleepNet,74.248,0.649,0.667,21903.598,0.225,58.132
+HandcraftedFeatures+RF,76.712,0.674,0.665,106.563,1.358,1062.818
+DeepSleepNet,78.059,0.698,0.710,7949.189,0.119,4.404
+TinySleepNet,80.652,0.733,0.725,3843.063,0.115,1.909
+RiemannTangentSpace,59.902,0.425,0.466,1891.888,3.180,4.969
+MDM,42.696,0.277,0.393,41.299,0.325,0.001

@@ -188,7 +188,8 @@ python code/generate_efficiency_vs_accuracy.py \
   (α = 0.05/6 ≈ 0.0083 for the six paired comparisons) and a **Friedman** test across the
   seven algorithms.
 - Reference points, feature-selection statistics, class weights and calibration are all fitted
-  inside the training folds; a fixed seed of 42 is used for every stochastic component.
+  inside the training folds; the main runs use a fixed seed of 42, and the deep baselines are
+  trained with five seeds (42–46).
 
 ## Compared algorithms
 
@@ -212,11 +213,17 @@ epoch-wise decision rule, not the accuracy of the original published architectur
 ## Reported results
 
 The authoritative numbers are the CSV tables under `results/`; the manuscript's tables and
-figures are generated from them. For reference, the Sleep-EDF run in
-`results/sleep_edf/sleep_evaluation_summary_sleepedf_20260907_022941.csv` reports SCA-FBTS at
+figures are generated from them. The full per-run evaluation summaries are not tracked in git,
+but the artefacts backing the manuscript are committed: out-of-fold predictions under
+`results/common/oof_confusion_matrices/`, `results/common/band_analysis_oof/` and
+`results/common/channel_analysis_oof/`, per-subject metrics under
+`results/common/brb_recheck/attribution_per_subject/`, and the recheck tables under
+`results/common/brb_recheck/revision2/`. For reference,
+`results/common/algorithm_efficiency_table.csv` reports SCA-FBTS at
 76.63 % overall accuracy with κ = 0.679 and macro-F1 = 0.697, a 13.6 MB serialised model and
-31.0 ms per 30-s epoch inference. Nothing in this repository is hand-entered: every value is
-written by the scripts in `code/`.
+9.615 ms per 30-s epoch inference. Nothing in this repository is hand-entered: every value is
+written by the scripts in `code/`. The numbers in the manuscript correspond to repository
+snapshot d4a0064.
 
 ---
 
