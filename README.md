@@ -216,35 +216,82 @@ epoch-wise decision rule, not the accuracy of the original published architectur
 
 ---
 
-## Reported results
+## Reproduce the manuscript figures
 
-The authoritative numbers are the CSV tables under `results/`; the manuscript's tables and
-figures are generated from them. The full per-run evaluation summaries are not tracked in git,
-but the artefacts backing the manuscript are committed: out-of-fold predictions under
+From the repository root, run the following command with NumPy, pandas, SciPy and
+Matplotlib installed. The two named targets use the archived results and require
+neither raw recordings nor model training.
+
+```bash
+python code/build_brb_figures.py workflow hypnogram
+```
+
+Omit the two arguments to regenerate all nine figures. The PDFs are written to
+`paper/BrainResearchBulletin/figures/`. For compatibility the numeric command-line
+keys and filenames retain their original numbering. Use the following mapping
+when matching the output to the manuscript.
+
+| Figure | Command-line key | PDF |
+| --- | --- | --- |
+| 1 | `workflow` or `fig1` | `fig1_workflow.pdf` |
+| 2 | `fig2` | `fig2_stage_f1.pdf` |
+| 3 | `fig3` | `fig3_confusion.pdf` |
+| 4 | `hypnogram` or `fig9` | `fig9_hypnogram.pdf` |
+| 5 | `fig4` | `fig4_bands.pdf` |
+| 6 | `fig5` | `fig5_channels.pdf` |
+| 7 | `fig7` | `fig7_noise.pdf` |
+| 8 | `fig6` | `fig6_transfer.pdf` |
+| 9 | `fig8` | `fig8_efficiency.pdf` |
+
+Figure 1 is a schematic. Its input counts refer to the main comparison.
+The band analysis uses two derivations in each database. The study tests
+noise added to held-out Sleep-EDF epochs separately from frozen-model transfer
+to ISRUC-Sleep.
+
+Figure 4 uses the recording closest to the median SCA-FBTS macro-F1 among
+135 scored Sleep-EDF recordings (seed 42). The code checks both models' fold
+assignments and reference labels against the archived data. It preserves the
+one-minute gap in the scoring timeline. The 10-minute detail is centred on
+the first reference N1 epoch in the first contiguous W–N1–N2 sequence.
+The shaded N1 intervals come from the reference alone. Symbols on the
+SCA-FBTS trace show its missed and false N1 predictions at epoch midpoints.
+
+The figure uses [the scoring timeline](results/jsr/SC4652E0_timeline.json)
+and the [recording metrics and predictions](results/phase2/fair_baseline/sleep_edf/20261123_093953/)
+for `SCA-FBTS-full` and `TinySleepNet`. The latter is the internal run identifier
+for the TinySleepNet-inspired CNN. The example illustrates the timing of errors
+in one recording. It does not estimate cohort performance.
+
+## Archived results
+
+The repository includes out-of-fold predictions under
 `results/common/oof_confusion_matrices/`, `results/common/band_analysis_oof/` and
 `results/common/channel_analysis_oof/`, per-subject metrics under
 `results/common/brb_recheck/attribution_per_subject/`, and the recheck tables under
-`results/common/brb_recheck/revision2/`. For reference,
-`results/common/algorithm_efficiency_table.csv` reports SCA-FBTS at
-76.63 % overall accuracy with κ = 0.679 and macro-F1 = 0.697, a 13.6 MB serialised model and
-9.615 ms per 30-s epoch inference. Nothing in this repository is hand-entered: every value is
-written by the scripts in `code/`. The manuscript's tables and figures were checked against
-repository snapshot 85821a1 (third-round recheck); snapshot a216865 adds the figure input
-files and the unified confusion-matrix archive needed to regenerate every figure; snapshot
-d40bed3 adds the ablation per-fold/per-subject metrics with the paired D−B/D−C contrasts
-(`results/phase2/ablation_matrix/sleep_edf/20261123_093953/`), the stage-sensitivity and
-N1-protection inputs (`results/jsr/`) and the corrected Fig. 9 error-bar input. Trained model
-weights, per-realisation noise outputs and the per-epoch predictions of the five-seed deep
-baselines are not stored; those runs are reproduced by the scripts. Snapshot 8d14fd5 renames the
-Fig. 9 size axis to a model size estimate (MiB) and drops the unused columns of its input file;
-it is the version cited in the manuscript's Data availability statement.
+`results/common/brb_recheck/revision2/`.
+The [participant scores](results/common/brb_recheck/attribution_per_subject/isruc_channel6ch_per_subject.csv)
+also support the paired comparisons of the six five-derivation configurations
+with the full ISRUC-Sleep montage in Supplementary Table S11.
+
+The aggregate noise results, selected deep-model predictions and
+[ablation inputs](results/phase2/ablation_matrix/sleep_edf/20261123_093953/)
+are included. Trained weights, individual noise realisations and the
+complete set of epoch predictions across all five deep-learning seeds are
+not archived. The training and evaluation scripts are provided.
 
 ---
 
+### Earlier analysis snapshots
+
+The third-round checks used `85821a1`. Snapshot `a216865` added the figure
+inputs and unified confusion matrices. Snapshot `d40bed3` added the paired
+ablation contrasts, N1-protection inputs and corrected error bars for Figure 9.
+Snapshot `8d14fd5` clarified the model size units (MiB). The subsequent
+changes to Figures 1 and 4 use those same experimental results.
+
 ## Citation
 
-The manuscript describing this work is currently under review. Until it is published, please
-cite the repository:
+To cite the software, include the commit identifier of the version used.
 
 ```bibtex
 @misc{scafbts2026,
@@ -253,7 +300,6 @@ cite the repository:
   author       = {Tan, Huang and Wang, Xinrong and Zhang, Li and Li, Xiangzhu and Yin, Guangqiang},
   year         = {2026},
   howpublished = {GitHub repository},
-  note         = {Manuscript under review},
   url          = {https://github.com/fatbaby614/SCA-FBTS}
 }
 ```

@@ -1,8 +1,9 @@
 """Build the vector figures (PDF, 190 mm wide) for the Brain Research Bulletin manuscript.
 
-Every plotted value is read from the result files named in each function; nothing is
-typed in by hand except the cohort descriptions of the workflow schematic.
+Every plotted value is read from the result files named in each function.
+Figure 1 is a methods schematic. Its icons do not encode observed data.
 Run:  python code/build_brb_figures.py
+Only manuscript Figures 1 and 4:  python code/build_brb_figures.py workflow hypnogram
 """
 import json
 import sys
@@ -67,14 +68,14 @@ def label(ax, tag, x=-.02, ha="right"):
 
 
 def save(fig, stem):
-    """Save a 190 mm wide PDF, check its size and write a PNG preview (110 dpi) elsewhere."""
+    """Save a 190 mm wide PDF, check its size and write a PNG preview elsewhere."""
     assert abs(fig.get_figwidth() - WIDTH) < 1e-6, fig.get_figwidth()
     FIG.mkdir(parents=True, exist_ok=True)
     pdf = FIG / f"{stem}.pdf"
     fig.savefig(pdf, facecolor="white", metadata={"Title": stem.replace("_", " "), "Creator": "Matplotlib"})
     PREVIEW.mkdir(parents=True, exist_ok=True)
     png = PREVIEW / f"{stem}.png"  # preview only: kept out of the figures directory
-    fig.savefig(png, dpi=110, facecolor="white")
+    fig.savefig(png, dpi=600 if stem in {"fig1_workflow", "fig9_hypnogram"} else 110, facecolor="white")
     plt.close(fig)
     size = pdf.stat().st_size
     assert size > 10_000, f"{pdf.name} is only {size} bytes"
@@ -89,224 +90,219 @@ def fmt_pct(p):
 
 
 # ----------------------------------------------------------------------------- Fig. 1
-def workflow():
-    """Research-design schematic (icon-driven, no data): (a) pipeline, (b) evaluation axes.
+def draw_workflow():
+    """Figure 1. Illustrative shapes only; the recording example is in Fig. 4."""
+    W, H = 7.48 * 72, 279.0
+    ink, teal, navy = "#172f40", "#006f6c", "#375f89"
+    edge, pale, light = "#b5cdcb", "#f1f7f6", "#c1e1db"
+    fig = plt.figure(figsize=(W / 72, H / 72), facecolor="white")
 
-    2026-12-21 作者要求“图案为主”：卡片只留标题 + 一行小字，技术细节全部交给图注。
-    """
-    fig, a = plt.subplots(figsize=(WIDTH, 3.8))
-    fig.subplots_adjust(left=.005, right=.995, top=.995, bottom=.005)
-    a.set(xlim=(0, 1), ylim=(0, 1))
-    a.axis("off")
-    edge, fill = "#91aaa8", "#f1f6f5"
-    AR = fig.get_figheight() / fig.get_figwidth()  # data-x unit per data-y unit (视觉等比例用)
-    a.text(.004, .995, "(a) Pipeline", va="top", fontsize=9, fontweight="bold")
-    a.text(.004, .435, "(b) Evaluation axes", va="top", fontsize=9, fontweight="bold")
+    def canvas(x, y, w, h, name):
+        a = fig.add_axes((x/W, 1-(y+h)/H, w/W, h/H), label=name)
+        a.set(xlim=(0, w), ylim=(h, 0))
+        a.set_axis_off()
+        return a
 
-    def squiggle(x, y, w, h, cycles=4, lw=1.2, colour=TEAL, jitter=0, seed=0):
-        t = np.linspace(0, 1, 400)
-        sig = np.sin(2 * np.pi * cycles * t) + .45 * np.sin(2 * np.pi * (cycles * 2.7) * t + 1.3)
-        if jitter:
-            sig = sig + jitter * np.random.default_rng(seed).normal(0, 1, t.size)
-        a.plot(x + t * w, y + h / 2 + h * .42 * sig / 1.6, color=colour, lw=lw,
-               solid_capstyle="round")
+    def rect(a, x, y, w, h, bg, border="none", r=2.2, lw=.65, **kw):
+        a.add_patch(patches.FancyBboxPatch(
+            (x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}",
+            edgecolor=border, facecolor=bg, lw=lw, clip_on=False, **kw))
 
-    def card(x, y, w, h, title, sub=None, icon=None, title_pt=8, sub_pt=6.4):
-        a.add_patch(patches.FancyBboxPatch((x, y), w, h, boxstyle="round,pad=.004,rounding_size=.012",
-                                           edgecolor=edge, facecolor=fill, lw=.8))
-        if icon is not None:
-            icon(x + .012, y + h * .50, w - .024, h * .42)
-        a.text(x + w / 2, y + h * .35, title, ha="center", va="center", fontsize=title_pt, fontweight="bold")
+    def txt(a, x, y, s, size=7.3, bold=False, align="center", color=ink):
+        return a.text(x, y, s, ha=align, va="center", fontsize=size,
+                      fontfamily=["DejaVu Sans", "sans-serif"], fontweight="bold" if bold else "normal",
+                      color=color, linespacing=1.28)
+
+    def line(a, xx, yy, color=ink, lw=.85, **kw):
+        a.plot(xx, yy, color=color, lw=lw, solid_capstyle="round", **kw)
+
+    def arrow(a, x, y, right, color=ink):
+        a.add_patch(patches.FancyArrowPatch(
+            (x, y), (right, y), arrowstyle="-|>,head_width=2.2,head_length=3.2",
+            mutation_scale=1, color=color, linewidth=1.0, shrinkA=0, shrinkB=0,
+            clip_on=False))
+
+    def wave(a, x, y, width, height, noisy=False):
+        t = np.linspace(0, 1, 210)
+        signal = (.63*np.sin(4*np.pi*t) + .25*np.sin(12*np.pi*t + .7)
+                  + .12*np.cos(17*np.pi*t))
+        if noisy:
+            signal += .24*np.sin(144*np.pi*t) + .25*np.cos(79*np.pi*t + 1.3)
+        line(a, x + t*width, y + height*signal, navy if noisy else teal,
+             .67 if noisy else 1.05)
+
+    base = canvas(0, 0, W, H, "layout")
+    txt(base, 4, 10.8, "(a)  SCA-FBTS processing pipeline", 10.4, True, "left")
+    txt(base, W-4, 11, "Model fitting uses training data only", 7.65, align="right")
+    txt(base, 4, 156, "(b)  Experimental design", 10.4, True, "left")
+    y0, height = 26, 110
+    for i, (name, n) in enumerate([("Sleep-EDF", 2), ("ISRUC-Sleep", 6), ("DREAMS", 2)]):
+        top = y0 + 38*i
+        rect(base, 4, top, 71, 34, "white", edge, r=3)
+        txt(base, 39.5, top+11, name, 8.2, True)
+        txt(base, 39.5, top+23, f"{n} derivations", 7.3)
+        line(base, [75, 83], [top+17]*2)
+    line(base, [83, 83], [43, 119])
+    arrow(base, 83, 81, 93)
+
+    left, gap = 94, 11
+    w = (W-4-left-5*gap)/6
+    c = w/2
+    stages = [
+        ("Common grid", "0.5–30 Hz\n100 Hz\n30-s epochs"),
+        ("Filter bank", "8 fixed bands\nDelta to\nhigh beta"),
+        ("Covariance", "OAS per band\nC × C SPD\nmatrix"),
+        ("Tangent map", "Fréchet mean\nConcatenate\nANOVA filter"),
+        ("RBF-SVM", "Class weights\nFive sleep\nstages"),
+        ("Smoothing", "3-epoch mean\nwith N1\nprotection")]
+    top_axes = []
+    for i, (title, subtitle) in enumerate(stages):
+        x = left + i*(w+gap)
+        a = canvas(x, y0, w, height, "step_"+str(i))
+        top_axes.append(a)
+        rect(a, 0, 0, w, height, pale, edge, r=3.4)
+        txt(a, c, 61, title, 7.8, True)
+        txt(a, c, 86.5, subtitle, 7.3)
+        if i < 5:
+            arrow(base, x+w+1.1, 81, x+w+gap-1.0)
+    a = top_axes[0]
+    for dx in (-16, -8, 0, 8, 16):
+        line(a, [c+dx]*2, [10, 45], edge, .45)
+    for yy in (15, 23, 31, 39):
+        line(a, [c-22, c+22], [yy]*2, edge, .45)
+    wave(a, c-22, 27, 44, 16)
+
+    a = top_axes[1]
+    t = np.linspace(0, 1, 195)
+    for i in range(8):
+        line(a, c-21+42*t, 10+5*i+1.6*np.sin(2*np.pi*(1.5+i)*t),
+             teal if i < 4 else navy, .78)
+    a = top_axes[2]
+    # A schematic square matrix. C varies with the derivations retained.
+    shades = [teal, "#61aaa4", "#96c8c3", "#b6dcd6", "#cde5df", "#dbeae8"]
+    for i in range(6):
+        for j in range(6):
+            rect(a, c-19+6.5*j, 8.5+6.5*i, 5.9, 5.9, shades[abs(i-j)], r=.18)
+
+    # A curve and the tangent at its reference point are a geometric analogy.
+    a = top_axes[3]
+    u = np.linspace(-22, 22, 100)
+    line(a, c+u, 21-.22*u+.031*u**2, teal, 1.5)
+    line(a, [c-23, c+23], [21+.22*23, 21-.22*23], ink, 1)
+    a.plot(c, 21, "o", ms=4, color=ink)
+    for u0 in [-16.5, 17.5]:
+        y1 = 21 - .22*u0+.031*u0**2
+        line(a, [c+u0]*2, [21-.22*u0, y1], navy, .8, ls=(0,(1.5,1.3)))
+        a.plot(c+u0, y1, "o", ms=3.5, color=teal)
+
+    # Stylised five-way classification, not observed embeddings or test data.
+    a = top_axes[4]
+    for xx, yy, symbol, col in [(-13, 13, "o", teal), (12, 13, "s", navy),
+                                (0, 27, "^", "#995421"), (-14, 40, "D", navy),
+                                (13, 40, "v", teal)]:
+        a.plot(c+xx+np.array([-3.2, 2, 3.3, -1.7]), yy+np.array([-1.3,-3,1.6,3]),
+               marker=symbol, ls="none", ms=2.9, mew=0, color=col)
+    for sy in (1, -1):
+        xx = np.linspace(-20,20,120)
+        line(a, c+xx, 27+sy*(11*np.cos(xx*np.pi/40)), ink, .67, ls=(0,(2,1.25)))
+        line(a, [c+sy*20,c+sy*25],[27,27],ink,.67,ls=(0,(2,1.25)))
+        line(a, [c, c+sy*1.1, c], [27+sy*11, 27+sy*15, 27+sy*19], ink, .67,
+             ls=(0,(2,1.25)))
+    a = top_axes[5]
+    for i, stage in enumerate(["W", "N1", "N2"]):
+        x = c-25.5+17.5*i
+        rect(a, x, 11, 16, 15, teal if i==1 else "white", teal if i==1 else edge, r=1.6)
+        txt(a, x+8, 18.5, stage, 7.05, i==1, color="white" if i==1 else ink)
+    line(a, [c, c], [27, 30.5], teal)
+    a.add_patch(patches.Polygon([(c-2.5,30),(c+2.5,30),(c,33)], fc=teal))
+    rect(a, c-8, 34.5, 16, 14, teal, r=1.6)
+    txt(a, c, 41.5, "N1", 7.1, True, color="white")
+
+    # Each lower panel describes a separate comparison, with no flow between them.
+    bottom_axes = []
+    axes = [
+        ("Algorithms", "6 baselines\nSubject-wise 5-fold CV\nPaired Wilcoxon test"),
+        ("Ablation", "Arms A–G\nPrespecified contrasts\nSleep-EDF only"),
+        ("Frequency bands", "Leave one band out\nor use one band alone\n2 EEG derivations"),
+        ("Derivations", "Leave one derivation out\nor use a single lead\n6, 5, 2 or 1 derivations"),
+        ("Stress tests", "")]
+    bw = (W-8-4*6.0)/5
+    d = bw/2
+    for i, (title, sub) in enumerate(axes):
+        a = canvas(4+i*(bw+6), 171, bw, 104, "evaluation_"+str(i))
+        bottom_axes.append(a)
+        rect(a, 0, 0, bw, 104, "#f4f7fa", "#becedc", r=3.4)
+        txt(a, d, 12, title, 8.45, True)
         if sub:
-            a.text(x + w / 2, y + h * .15, sub, ha="center", va="center", fontsize=sub_pt,
-                   color="#5a6670", linespacing=1.35)
+            txt(a, d, 80.5, sub, 7.3)
+    a = bottom_axes[0]
+    def net(layers):
+        for prev, nxt in zip(layers, layers[1:]):
+            for x1,y1 in prev:
+                for x2,y2 in nxt:
+                    line(a, [x1,x2], [y1,y2], "#7693a5", .62)
+        for j, layer in enumerate(layers):
+            for x1,y1 in layer:
+                a.plot(x1, y1, "o", ms=3.6, color=teal if j==1 else ink)
+    net([[(d-22, 26)], [(d-31, 39), (d-13, 39)]])
+    for offset in (-31, -13):
+        net([[(d+offset,39)],[(d+offset-4.8,52),(d+offset+4.8,52)]])
+    net([[(d+z,y) for y in ys] for z,ys in [
+        (8, [27,39,51]), (22, [27,39,51]), (36, [33,45])]])
+    a = bottom_axes[1]
+    rect(a, d-41, 29, 45.6, 18, light, r=1.8)
+    rect(a, d+6.5, 29, 34.4, 18, "#cedfed", r=1.8)
+    for i, name in enumerate("ABCDEFG"):
+        txt(a, d-35.25+11.75*i, 38, name, 7.45, True)
+    line(a, [d-40,d+4],[51,51],teal,1.45)
+    line(a, [d+7,d+40],[51,51],navy,1.45)
+    a = bottom_axes[2]
+    for i in range(8):
+        for j in range(2):
+            use = (i != 3) if j == 0 else (i == 3)
+            rect(a, d-37.0+9.5*i, 26+16*j, 7.6, 11.2, (teal if j==0 else navy) if use else "white",
+                 "none" if use else "#839caa", r=1, ls="-" if use else (0,(1.6,1.2)))
+    a = bottom_axes[3]
+    a.add_patch(patches.Circle((d, 40), 17, fill=False, ec=ink, lw=1))
+    line(a, [d-3,d,d+3],[23,20,23],ink,.85)
+    for i in range(3):
+        for j in (-1,1):
+            xx, yy = d+j*6.8, 30.7+9.2*i
+            missing = (i==1 and j==-1)
+            a.add_patch(patches.Circle((xx,yy), 2.65, facecolor="white" if missing else teal,
+                        edgecolor=navy if missing else "none", lw=.8, ls=(0,(1.4,1)) if missing else "-"))
+    a = bottom_axes[4]
+    wave(a, d-41, 31, 30, 8)
+    arrow(a, d-7, 31, d+7)
+    wave(a, d+11, 31, 30, 8, True)
+    txt(a, d, 51.5, "Nominal SNR\n20 / 10 / 5 dB")
+    line(a, [9,bw-9], [66,66], "#bdcdda", .6)
+    txt(a, d, 76, "Direct transfer", 7.45, True)
+    txt(a, d-9, 91, "Sleep-EDF", 7.2, align="right")
+    arrow(a, d-5.5,91,d+6.5)
+    txt(a, d+10.5, 91, "ISRUC", 7.2, align="left")
+    return fig
 
-    # ---- pipeline icons -----------------------------------------------------
-    def grid_icon(x, y, w, h):
-        for k in range(1, 4):
-            a.plot([x, x + w], [y + h * k / 4] * 2, color=GREY2, lw=.6)
-        for k in range(1, 6):
-            a.plot([x + w * k / 6] * 2, [y, y + h], color=GREY2, lw=.6)
-        squiggle(x, y, w, h, cycles=3.5, lw=1.3)
 
-    def bank(x, y, w, h):
-        cmap = LinearSegmentedColormap.from_list("band", [LBLUE, TEAL])
-        t = np.linspace(0, 1, 240)
-        for k in range(8):
-            yy = y + h * (k + .5) / 8
-            a.plot(x + t * w, yy + (h / 8) * .38 * np.sin(2 * np.pi * (1.5 + 1.5 * k) * t),
-                   color=cmap(k / 7), lw=1.0, solid_capstyle="round")
-
-    def cov(x, y, w, h):
-        M = [[.95 if i == j else max(.08, .6 - .1 * abs(i - j)) for j in range(6)] for i in range(6)]
-        s = min(w / AR, h) / 6  # cell side, data-y units
-        ox, oy = x + (w - 6 * s * AR) / 2, y + (h - 6 * s) / 2
-        for i in range(6):
-            for j in range(6):
-                a.add_patch(patches.Rectangle((ox + j * s * AR, oy + (5 - i) * s),
-                                              s * AR * .9, s * .9, facecolor=TEAL,
-                                              alpha=M[i][j], edgecolor="none"))
-
-    def tangent(x, y, w, h):
-        # Riemannian picture: sphere (manifold) + plane tangent at P + tangent vectors
-        r = min(h * .40, w / (2.4 * AR))          # radius, data-y units
-        cx, cy = x + w * .34, y + h * .42
-        a.add_patch(patches.Ellipse((cx, cy), 2 * r * AR, 2 * r, fill=False, edgecolor=INK, lw=.9))
-        ang = np.deg2rad(72)                       # contact near the top: plane reads almost flat
-        rad = (AR * np.cos(ang), np.sin(ang))     # radius direction, data coords
-        tan = (-AR * np.sin(ang), np.cos(ang))    # display-perpendicular direction
-        P = (cx + r * rad[0], cy + r * rad[1])    # contact point
-        L, D = h * .34, h * .27                   # plane half-length / depth
-        depth = (AR * .8, -.5)
-        corners = [(P[0] + s1 * L * tan[0] + s2 * D * depth[0],
-                    P[1] + s1 * L * tan[1] + s2 * D * depth[1])
-                   for s1, s2 in ((1, 1), (1, -1), (-1, -1), (-1, 1))]
-        a.plot([cx, P[0]], [cy, P[1]], color=GREY1, lw=.7, ls=(0, (2, 2)))  # radius to P
-        a.add_patch(patches.Polygon(corners, closed=True, facecolor=TEAL, alpha=.30,
-                                    edgecolor=TEAL, lw=1.0))
-        a.plot([P[0]], [P[1]], marker="o", ms=3.2, ls="", color=INK)
-        for s in (1, -1):                          # two tangent vectors in the plane
-            a.annotate("", xy=(P[0] + s * L * .7 * tan[0], P[1] + s * L * .7 * tan[1]),
-                       xytext=P, arrowprops=dict(arrowstyle="->", color=INK, lw=.9))
-
-    def svm(x, y, w, h):
-        rng = np.random.default_rng(0)
-        for cx0, cy0, col in ((.30, .66, TEAL), (.70, .34, GOLD)):
-            a.plot(x + (cx0 + rng.normal(0, .10, 12)) * w,
-                   y + (cy0 + rng.normal(0, .13, 12)) * h,
-                   marker="o", ms=2.6, ls="", color=col, alpha=.85)
-        a.plot([x + .46 * w, x + .56 * w], [y + .95 * h, y + .05 * h],
-               color=INK, lw=.9, ls=(0, (3, 2)))
-
-    # ---- evaluation-axis icons ---------------------------------------------
-    def algo_icon(x, y, w, h):
-        # left: decision tree (classical baselines) | right: neural network (deep baselines)
-        root = (x + w * .20, y + h * .84)
-        kids = [(x + w * .09, y + h * .52), (x + w * .31, y + h * .52)]
-        leaves = [(x + w * .03, y + h * .18), (x + w * .15, y + h * .18),
-                  (x + w * .25, y + h * .18), (x + w * .37, y + h * .18)]
-        for k in kids:
-            a.plot([root[0], k[0]], [root[1], k[1]], color=GREY1, lw=.7)
-        for k, pair in zip(kids, (leaves[:2], leaves[2:])):
-            for lf in pair:
-                a.plot([k[0], lf[0]], [k[1], lf[1]], color=GREY1, lw=.7)
-        a.plot([root[0]], [root[1]], marker="o", ms=3.6, ls="", color=TEAL)
-        for p in kids + leaves:
-            a.plot([p[0]], [p[1]], marker="o", ms=3, ls="", color=INK)
-        a.plot([x + w * .46, x + w * .46], [y + h * .10, y + h * .90], color=GREY2, lw=.6)
-        L0 = [(x + w * .56, y + h * f) for f in (.16, .50, .84)]
-        L1 = [(x + w * .76, y + h * f) for f in (.16, .50, .84)]
-        L2 = [(x + w * .95, y + h * f) for f in (.33, .67)]
-        for A, B in ((L0, L1), (L1, L2)):
-            for p in A:
-                for q in B:
-                    a.plot([p[0], q[0]], [p[1], q[1]], color=GREY1, lw=.5)
-        for i, layer in enumerate((L0, L1, L2)):
-            for p in layer:
-                a.plot([p[0]], [p[1]], marker="o", ms=3, ls="",
-                       color=TEAL if i == 1 else INK)
-
-    def ablation_icon(x, y, w, h):
-        # pipeline strip with one component pulled out (one arm removed per step)
-        bw, bh = w * .66, h * .30
-        bx, by = x + w * .05, y + h * .16
-        a.add_patch(patches.FancyBboxPatch((bx, by), bw, bh,
-                                           boxstyle="round,pad=.002,rounding_size=.008",
-                                           facecolor=TEAL, alpha=.35, edgecolor=edge, lw=.7))
-        for k in range(1, 4):
-            a.plot([bx + bw * k / 4] * 2, [by, by + bh], color=edge, lw=.7)
-        cell_w = bw / 4
-        # the second cell is missing (erased) and sits dashed above, with an arrow
-        a.add_patch(patches.Rectangle((bx + bw * .25, by), cell_w, bh, facecolor=fill,
-                                      edgecolor=INK, lw=.7, ls=(0, (2, 2))))
-        gx, gy = bx + bw * .44, y + h * .62
-        a.add_patch(patches.Rectangle((gx, gy), cell_w, bh, facecolor=TEAL, alpha=.35,
-                                      edgecolor=INK, lw=.7, ls=(0, (2, 2))))
-        a.annotate("", (gx + cell_w * .5, gy - .004),
-                   (bx + bw * .375, by + bh + .006),
-                   arrowprops=dict(arrowstyle="->", color=INK, lw=.8))
-
-    def bandlobo_icon(x, y, w, h):  # eight bands, one left out
-        bw = w / 12.0
-        for k in range(8):
-            bh = h * (.30 + .07 * ((k * 5) % 7))
-            hollow = k == 3
-            a.add_patch(patches.Rectangle((x + w * .06 + k * bw * 1.5, y + h * .10),
-                                          bw, bh, facecolor="none" if hollow else TEAL,
-                                          edgecolor=INK if hollow else edge, lw=.7,
-                                          ls=(0, (2, 2)) if hollow else "-"))
-
-    def head_icon(x, y, w, h):  # electrode montage on a head
-        r = min(h * .42, w / (2.2 * AR))
-        cx, cy = x + w * .5, y + h * .5
-        a.add_patch(patches.Ellipse((cx, cy), 2 * r * AR, 2 * r, fill=False, edgecolor=INK, lw=.9))
-        for ang in (25, 75, 130, 210, 250, 330):
-            rad = np.deg2rad(ang)
-            a.plot([cx + r * AR * .68 * np.cos(rad)], [cy + r * .68 * np.sin(rad)],
-                   marker="o", ms=3.4 if ang == 75 else 2.6, ls="",
-                   color=TEAL if ang == 75 else GREY1)
-
-    def stress_icon(x, y, w, h):  # noisy -> clean (zero-shot transfer)
-        squiggle(x, y + h * .1, w * .34, h * .8, cycles=4, lw=1.0, colour=GREY1,
-                 jitter=.9, seed=1)
-        a.annotate("", (x + w * .58, y + h * .5), (x + w * .40, y + h * .5),
-                   arrowprops=dict(arrowstyle="->", color=INK, lw=.9))
-        squiggle(x + w * .64, y + h * .1, w * .34, h * .8, cycles=4, lw=1.3, colour=TEAL)
-
-    # ---- (a) three database chips, each with its own channel traces ---------
-    cw, ch, gap = .145, .133, .02
-    chips = [  # (name, [(cycles, lw, jitter, seed), ...])  2 slow / 3 dense / 2 mixed
-        ("Sleep-EDF", [(2.5, 1.1, 0, 0), (3.5, .9, 0, 0)]),
-        ("ISRUC-Sleep", [(6, .9, 0, 0), (8, .8, 0, 0), (10, .7, 0, 0)]),
-        ("DREAMS", [(4, 1.0, 0, 0), (6, .8, .4, 2)])]
-    for k, (name, specs) in enumerate(chips):
-        x, y = .006, .50 + (2 - k) * (ch + gap)
-        a.add_patch(patches.FancyBboxPatch((x, y), cw, ch, boxstyle="round,pad=.004,rounding_size=.012",
-                                           edgecolor=edge, facecolor=fill, lw=.8))
-        a.text(x + cw / 2, y + ch * .70, name, ha="center", va="center",
-               fontsize=7.4, fontweight="bold")
-        top, bot = y + ch * .46, y + ch * .12
-        n = len(specs)
-        step = (top - bot) / max(n - 1, 1)
-        for j, (cyc, lw_, jit, sd) in enumerate(specs):
-            ty = bot + step * j if n > 1 else (top + bot) / 2
-            th = (step * .6 if n > 1 else (top - bot) * .6)
-            squiggle(x + cw * .14, ty - th / 2, cw * .72, th, cycles=cyc, lw=lw_,
-                     jitter=jit, seed=sd)
-
-    # ---- (a) left-to-right processing chain ---------------------------------
-    stages = [("Common grid", "0.5–30 Hz, 100 Hz\n30-s epochs", grid_icon),
-              ("Filter bank", "8 bands\n(delta … high beta)", bank),
-              ("Covariance", "Per-band OAS\n(SPD)", cov),
-              ("Tangent space", "Fréchet mean;\nANOVA selection", tangent),
-              ("Classifier", "class-weighted\nRBF-SVM · smoothing", svm)]
-    x_start, w, g = .175, .148, .017
-    yb, hb = .50, .44
-    for i, (title, sub, icon) in enumerate(stages):
-        x = x_start + i * (w + g)
-        card(x, yb, w, hb, title, sub, icon)
-        if i < len(stages) - 1:
-            a.annotate("", (x + w + g - .004, yb + hb / 2), (x + w + .004, yb + hb / 2),
-                       arrowprops=dict(arrowstyle="->", color=INK, lw=.85))
-    a.annotate("", (x_start - .004, yb + hb / 2), (.006 + cw + .004, yb + hb / 2),
-               arrowprops=dict(arrowstyle="->", color=INK, lw=.85))
-    x4 = x_start + 3 * (w + g)
-    a.text(x4 + w + g / 2, yb - .03, "Fitted on training folds only", ha="center", va="center",
-           fontsize=6.8, color="#5a6670", style="italic")
-
-    # ---- (b) five evaluation axes ------------------------------------------
-    # 2026-12-22 来源：第四轮复核——图内文字 "one component per step" 与图注不一致（B→D 同时差在表示与
-    # 标准化），改为 "Prespecified contrasts across arms A–G"。
-    axes_ = [("Algorithms", "6 baselines · subject-wise\n5-fold CV · Wilcoxon", algo_icon),
-             ("Ablation", "Prespecified contrasts\nacross arms A–G", ablation_icon),
-             ("Frequency bands", "Leave-one-band-out ·\nsingle-band runs", bandlobo_icon),
-             ("Channels", "Leave-one-out ·\n6 / 2 / 1 channels", head_icon),
-             ("Stress tests", "Noise 20/10/5 dB ·\nzero-shot transfer", stress_icon)]
-    ew, eg = .188, .0125
-    for i, (title, sub, icon) in enumerate(axes_):
-        card(.006 + i * (ew + eg), .07, ew, .33, title, sub, icon)
+def workflow():
+    """Rebuild the first figure only. Optional QA is independent of the data figures."""
+    fig = draw_workflow()
+    PREVIEW.mkdir(parents=True, exist_ok=True)
+    fig.canvas.draw()
+    for key, n in (("step_", 6), ("evaluation_", 5)):
+        axes = [ax for ax in fig.axes if ax.get_label().startswith(key)]
+        assert len(axes) == n
+        boxes = np.array([ax.get_window_extent().bounds for ax in axes]) * 72 / fig.dpi
+        np.testing.assert_allclose(np.ptp(boxes[:, 1:], axis=0), 0, atol=1.5)
+        np.testing.assert_allclose(np.ptp(np.diff(boxes[:, 0])), 0, atol=1.5)
+        if "audit_panel_alignment" in sys.modules:
+            from audit_panel_alignment import require_matplotlib_panel_alignment
+            ids = [ax.get_label() for ax in axes]
+            require_matplotlib_panel_alignment(fig, axes=axes, panel_ids=ids, row_groups=[ids],
+                                               json_out=PREVIEW / (key+"alignment.json"))
+    with matplotlib.rc_context({"svg.fonttype": "none", "svg.hashsalt": "brb-fig1"}):
+        fig.savefig(PREVIEW / "fig1_workflow.svg", metadata={"Date": None})
     save(fig, "fig1_workflow")
-
 
 
 # ----------------------------------------------------------------------------- Fig. 3
@@ -527,11 +523,11 @@ def efficiency():
 
 
 
-# ----------------------------------------------------------------------------- Fig. 9
+# ----------------------------------------------------------------------------- Fig. 4 (legacy key fig9)
 def example_record():
     """Median-macro-F1 Sleep-EDF recording (SCA-FBTS, seed 42) with the matching OOF predictions."""
-    scores = pd.read_csv(FAIR / "per_subject_metrics.csv")
-    scores = scores[(scores.algo == "SCA-FBTS-full") & (scores.seed == 42)]
+    records = pd.read_csv(FAIR / "per_subject_metrics.csv")
+    scores = records[(records.algo == "SCA-FBTS-full") & (records.seed == 42)]
     assert scores.record_id.nunique() == len(scores) == 135
     dist = (scores.macro_f1 - scores.macro_f1.median()).abs()
     closest = scores[dist == dist.min()]
@@ -543,22 +539,33 @@ def example_record():
     tiny_path = FAIR / "predictions/TinySleepNet_seed42.npz"
     missing = [str(p) for p in (tl_path, sca_path, tiny_path) if not p.exists()]
     if missing:
-        raise FileNotFoundError("Fig. 9: missing inputs: " + "; ".join(missing))
+        raise FileNotFoundError("Fig. 4: missing inputs: " + "; ".join(missing))
     timeline = json.loads(tl_path.read_text(encoding="utf-8"))
+    assert timeline["record_id"] == record
     starts, labels = [], []
     for t0, n, lab in timeline["runs"]:
         starts.extend(range(t0, t0 + 30 * n, 30))
         labels.extend([lab] * n)
     starts, labels = np.array(starts), np.array(labels)
-    with np.load(sca_path, allow_pickle=True) as z:
+    assert np.all(np.diff(starts) >= 30)
+    with np.load(sca_path, allow_pickle=False) as z:
+        assert str(z["algo"]) == "SCA-FBTS-full"
+        assert set(z["fold"][z["subject"] == case.subject]) == {case.fold}
         ids = z["record_id"].astype(str)
         idx = ids == record
         y, p_sca = z["y_true"][idx], z["y_pred"][idx]
         assert set(z["subject"][idx].astype(str)) == {str(case.subject)} and int(z["seed"]) == 42
-    with np.load(tiny_path, allow_pickle=True) as z:
+    with np.load(tiny_path, allow_pickle=False) as z:
+        assert str(z["algo"]) == "TinySleepNet"
+        assert set(z["fold"][z["subject"] == case.subject]) == {case.fold}
         idx_t = z["record_id"].astype(str) == record
         assert np.array_equal(z["y_true"][idx_t], y) and idx_t.sum() == idx.sum() and int(z["seed"]) == 42
+        assert set(z["subject"][idx_t]) == {case.subject}
         p_tiny = z["y_pred"][idx_t]
+    tiny_row = records.loc[(records.algo == "TinySleepNet") &
+                             (records.seed == 42) & (records.record_id == record)]
+    assert len(tiny_row) == 1 and tiny_row.iloc[0].fold == case.fold
+    np.testing.assert_allclose((y == p_tiny).mean(), tiny_row.iloc[0].accuracy)
     np.testing.assert_array_equal(labels, y)
     assert len(y) == case.n_epochs == timeline["scored_epochs"]
     cm = matrix(y, p_sca)
@@ -585,62 +592,122 @@ def example_record():
 
 
 def hypnogram():
+    """Manuscript Figure 4, with the historical filename fig9_hypnogram."""
     ex = example_record()
-    t, y, order = ex["starts"], ex["y"], np.array([4, 2, 1, 0, 3])
-    local = ex["window"]
+    t, y, local = ex["starts"], ex["y"], ex["window"]
+    # Label IDs are W, N1, N2, N3, REM. Reorder their vertical positions only.
+    level = np.array([4, 2, 1, 0, 3])
     traces = [("Reference", y, INK), ("SCA-FBTS", ex["sca"], TEAL),
-              ("TinySleepNet-inspired\nCNN", ex["tiny"], BLUE)]
-    fig = plt.figure(figsize=(WIDTH, 6.5))
-    gs = fig.add_gridspec(8, 1, height_ratios=[1, 1, 1, .38, 1, 1, 1, .55],
-                          left=.195, right=.98, top=.945, bottom=.085, hspace=.24)
-    full = [fig.add_subplot(gs[j]) for j in (0, 1, 2)]
-    zoom = [fig.add_subplot(gs[j]) for j in (4, 5, 6)]
-    err = fig.add_subplot(gs[7])
-    for k, (who, values, color) in enumerate(traces):
-        for j, a in enumerate((full[k], zoom[k])):
-            a.set_ylim(-.28, 4.28)
-            a.set_yticks(range(5), ["N3", "N2", "N1", "REM", "W"])
-            a.tick_params(axis="y", labelsize=7, pad=2, length=0)
-            a.text(-.035, .5, who, transform=a.transAxes, ha="right", va="center", fontsize=7.5,
-                   color=color, linespacing=1.15)
-            a.grid(axis="y", lw=.35, color="#d6dfe2")
-            a.spines["left"].set_visible(False)
-            a.tick_params(axis="x", length=0, labelbottom=False)
-            if j == 0:
-                for ix in np.split(np.arange(len(t)), ex["gaps"] + 1):
-                    a.step(np.r_[t[ix], t[ix[-1]] + 30] / 3600, order[np.r_[values[ix], values[ix][-1]]],
-                           where="post", color=color, lw=.7)
-                a.axvspan((ex["onset"] - 300) / 3600, (ex["onset"] + 300) / 3600, color="#e6eaec", lw=0, zorder=0)
-                for i in ex["gaps"]:
-                    a.axvline((t[i] + 30) / 3600, color="#737f88", lw=.7, ls=":")
-                a.set_xlim(t[0] / 3600, (t[-1] + 30) / 3600)
-                a.xaxis.set_major_locator(MultipleLocator(3))
+              ("TinySleepNet-\ninspired CNN", ex["tiny"], BLUE)]
+    x = (t[local] - ex["onset"]) / 60
+    dt = 0.5
+    centres = x + dt / 2
+    ref_n1 = y[local] == 1
+    pred_n1 = ex["sca"][local] == 1
+    missed, extra = ref_n1 & ~pred_n1, ~ref_n1 & pred_n1
+    transitions = np.diff(np.r_[0, ref_n1.astype(int), 0])
+    edges = np.r_[x, x[-1]+dt]
+    spans = list(zip(edges[np.flatnonzero(transitions == 1)],
+                     edges[np.flatnonzero(transitions == -1)]))
+    assert np.isclose(sum(stop-start for start, stop in spans), dt * ref_n1.sum())
+    # The overview preserves the original elapsed time, including unscored gaps.
+    zoom_start, zoom_stop = int(t[local][0]), int(t[local][-1] + 30)
+    zoom_mid = (zoom_start + zoom_stop) / 7200
+    gap_start = (t[ex["gaps"]] + 30) / 3600
+    gap_sec = np.diff(t)[ex["gaps"]] - 30
+    fig = plt.figure(figsize=(WIDTH, 6.55), facecolor="white")
+    height = fig.get_figheight()*72
+    left, right = 118, WIDTH*72-10
+    def row(upper, tag):
+        return fig.add_axes((left/(WIDTH*72), 1-(upper+49)/height,
+                             (right-left)/(WIDTH*72), 49/height), label=tag)
+    full = [row(45+55*k, "full"+str(k)) for k in range(3)]
+    zoom = [row(277+55*k, "detail"+str(k)) for k in range(3)]
+    def at(xpt, ypt, text, size=8.2, color=INK, bold=False, align="left"):
+        return fig.text(xpt/(WIDTH*72), 1-ypt/height, text, va="center", ha=align,
+                        fontsize=size, fontweight="bold" if bold else "normal",
+                        color=color, linespacing=1.15)
+
+    at(4, 10, "(a)  Full scored interval", 10.5, bold=True)
+    at(right, 10, f"Sleep-EDF   /   {ex['record']}   /   {len(y):,} scored epochs",
+       8.4, align="right")
+    at(4, 250, "(b)  First reference W–N1–N2 transition", 10.5, bold=True)
+    at(right, 250, f"{zoom_start//60}–{zoom_stop//60} min after PSG start",
+       8.4, align="right")
+    shade, focus = "#dfebf7", "#f6d69a"
+    grid = "#cbd6df"
+    for k, (name, values, color) in enumerate(traces):
+        for close, ax in enumerate((full[k], zoom[k])):
+            ax.set_ylim(-.43, 4.43)
+            ax.set_yticks(range(5), ["N3", "N2", "N1", "REM", "W"])
+            ax.tick_params(axis="y", labelsize=7.45, pad=4, length=0)
+            ax.set_axisbelow(True)
+            ax.grid(axis="y", lw=.43, color=grid)
+            for side in ax.spines.values():
+                side.set_visible(False)
+            ax.tick_params(axis="x", length=0, labelbottom=False)
+            centre = (277 if close else 45) + 55*k + 24.5
+            count = np.count_nonzero((values[local] if close else values) == 1)
+            detail = f"{count} N1 epoch" + ("" if count == 1 else "s")
+            if not close and k:
+                detail += f"\n{(values==y).mean():.2%} correct"
+            at(left-30, centre-6-4.5*detail.count("\n"), name, 8.0, color, True, "right")
+            at(left-30, centre+6+4.5*name.count("\n"), detail, 7.55, INK, align="right")
+            if not close:
+                ax.axvspan(zoom_start/3600, zoom_stop/3600, color=focus, lw=0, zorder=0)
+                for i in np.split(np.arange(len(t)), ex["gaps"] + 1):
+                    ax.step(np.r_[t[i], t[i[-1]]+30]/3600, level[np.r_[values[i], values[i[-1]]]],
+                            where="post", color=color, lw=.73)
+                for g in gap_start:
+                    ax.axvline(g, color="#526272", ls=(0,(1.5,1.8)), lw=.83)
+                ax.set_xlim(t[0]/3600, (t[-1]+30)/3600)
+                ax.xaxis.set_major_locator(MultipleLocator(3))
             else:
-                x = (t[local] - ex["onset"]) / 60
-                a.step(np.r_[x, 5], order[np.r_[values[local], values[local][-1]]], where="post", color=color, lw=1.4)
-                a.axvline(0, color="#737f88", lw=.65, ls=":")
-                a.set_xlim(-5, 5)
-    full[2].tick_params(axis="x", length=2, labelbottom=True, labelsize=7.5, pad=2)
-    full[2].set_xlabel("Hours since the start of the PSG recording", fontsize=8, labelpad=1)
-    full[0].set_title(f"(a) Scored interval of the held-out recording {ex['record']} "
-                      f"(subject {ex['subject']}, {len(y)} epochs)", loc="left", pad=9)
-    for i in ex["gaps"]:
-        full[0].text((t[i] + 30) / 3600, 4.45, "1-min gap", ha="center", fontsize=7, color="#737f88")
-    zoom[0].set_title("(b) ±5 min around the first reference W–N1–N2 sequence", loc="left", pad=7)
-    x = (t[local] - ex["onset"] + 15) / 60
-    missed = (y[local] == 1) & (ex["sca"][local] != 1)
-    extra = (y[local] != 1) & (ex["sca"][local] == 1)
-    err.scatter(x[missed], np.zeros(missed.sum()), marker="v", s=24, color=TEAL, label="Missed N1 (SCA-FBTS)")
-    err.scatter(x[extra], np.zeros(extra.sum()), marker="x", s=28, linewidth=1.3, color=GOLD, label="False N1 (SCA-FBTS)")
-    err.set(xlim=(-5, 5), ylim=(-1, 1), yticks=[], xticks=range(-5, 6))
-    err.spines["left"].set_visible(False)
-    err.tick_params(axis="x", length=2, pad=1, labelsize=7.5)
-    err.set_xlabel("Minutes from the first reference N1 epoch in this sequence", fontsize=8, labelpad=2)
-    err.legend(loc="upper right", bbox_to_anchor=(1, -.75), ncol=2, fontsize=7.5, handletextpad=.3, columnspacing=1.5)
-    print(f"\nFig. 9 hypnogram: record {ex['record']} ({ex['subject']}), {len(y)} epochs, "
-          f"held-out accuracy SCA-FBTS {ex['acc_sca']:.4f}, TinySleepNet {ex['acc_tiny']:.4f}; "
-          f"zoom {ex['onset']-300}-{ex['onset']+300} s: reference N1 {int((y[local]==1).sum())}, "
-          f"missed {int(missed.sum())}, false {int(extra.sum())}")
+                for a, b in spans:
+                    ax.axvspan(a, b, color=shade, lw=0, zorder=0)
+                ax.axvline(0, color="#586c80", ls=(0,(1.5,2)), lw=.8)
+                ax.step(edges, level[np.r_[values[local], values[local][-1]]],
+                        where="post", lw=1.38, color=color)
+                ax.set_xlim(edges[0], edges[-1])
+                ax.xaxis.set_major_locator(MultipleLocator(1))
+    def note(when, label, shift, col):
+        full[0].annotate(label, xy=(when, 1.01), xycoords=("data","axes fraction"),
+                         xytext=(shift, 7), textcoords="offset points",
+                         ha="center", va="bottom", color=col, fontsize=7.75,
+                         arrowprops=dict(arrowstyle="-", lw=.85, color=col,
+                                         shrinkA=1, shrinkB=0), annotation_clip=False)
+    note(zoom_mid, "10-min window in (b)", 28, GOLD)
+    for g, duration in zip(gap_start, gap_sec):
+        note(g, f"{duration/60:g}-min gap", 0, "#475a6d")
+    # Mark the actual SCA-FBTS prediction at each 30-s midpoint. A pale halo keeps
+    # each symbol distinguishable from the step curve without shifting its time.
+    py = level[ex["sca"][local]]
+    zoom[1].scatter(centres[missed], py[missed], marker="v", s=38, color=TEAL,
+                    linewidths=.8, edgecolor="white", zorder=5)
+    for col, width in (("white", 3.15), (GOLD, 1.65)):
+        zoom[1].scatter(centres[extra], py[extra], marker="x", s=28,
+                        linewidths=width, color=col, zorder=6)
+    for a, lab in [(full[-1], "Hours since the start of the PSG recording"),
+                   (zoom[-1], "Minutes relative to the first reference N1 epoch in this sequence")]:
+        a.spines["bottom"].set_visible(True)
+        a.tick_params(axis="x", length=2.4, labelbottom=True, labelsize=7.8, pad=2)
+        a.set_xlabel(lab, fontsize=8.25, labelpad=2)
+    handles = [patches.Patch(facecolor=shade, edgecolor="#9eb9d5", lw=.5, label="Reference N1"),
+               Line2D([], [], color=TEAL, marker="v", ls="", ms=5,
+                      label=f"SCA-FBTS missed N1 ({missed.sum()})"),
+               Line2D([], [], color=GOLD, marker="x", ls="", ms=5, mew=1.5,
+                      label=f"SCA-FBTS false N1 ({extra.sum()})")]
+    fig.legend(handles=handles, loc="center", bbox_to_anchor=((left+right)/(2*WIDTH*72),
+               1-265/height), ncol=3, borderpad=0, frameon=False, fontsize=7.8,
+               handletextpad=.4, handlelength=1.45, columnspacing=2)
+    fig.canvas.draw()
+    # Compare all six plotting rectangles and both within-panel row spacings.
+    boxes = np.array([ax.get_window_extent().bounds for ax in full+zoom]) * 72 / fig.dpi
+    np.testing.assert_allclose(np.ptp(boxes[:, [0,2,3]], axis=0), 0, atol=1.5)
+    np.testing.assert_allclose(np.diff(boxes[:, 1].reshape(2, 3), axis=1), -55, atol=1.5)
+    print(f"Figure 4: {ex['record']} ({ex['subject']}), {len(y)} epochs, "
+          f"accuracy {ex['acc_sca']:.4f} and {ex['acc_tiny']:.4f}, "
+          f"detail {zoom_start}–{zoom_stop} s, N1 missed {missed.sum()}, false {extra.sum()}")
     save(fig, "fig9_hypnogram")
 
 
@@ -942,6 +1009,13 @@ FIGURES = {"fig1": ("fig1_workflow", workflow), "fig2": ("fig2_stage_f1", stage_
 
 
 def main(only=None):
+    if only:
+        # Keep the original numeric keys working. Named targets follow the manuscript.
+        aliases = {"workflow": "fig1", "hypnogram": "fig9"}
+        only = {aliases.get(k, k) for k in only}
+        unknown = only.difference(FIGURES)
+        if unknown:
+            raise ValueError(f"Unknown figure key(s): {sorted(unknown)}")
     failed = []
     for key, (stem, fun) in FIGURES.items():
         if only and key not in only:
@@ -957,4 +1031,4 @@ def main(only=None):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or None)
+    sys.exit(int(bool(main(sys.argv[1:] or None))))
