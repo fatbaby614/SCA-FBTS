@@ -9,8 +9,8 @@ ANOVA feature selection, an RBF-kernel SVM and an N1-aware temporal smoothing st
 designed for the low-channel, portable-EEG regime rather than for state-of-the-art accuracy on
 large montages.
 
-This repository contains the complete experimental pipeline, the evaluation code for three public
-databases, and the scripts that produce every table and figure of the accompanying manuscript.
+This repository contains the EEG classification pipeline, evaluation code for three public
+databases, figure scripts and selected derived results. See the [post hoc checks](results/common/brb_recheck/posthoc/README.md) for the two sensitivity analyses.
 
 ---
 
@@ -106,7 +106,7 @@ original sources and pass the root directories on the command line.
 | Database | Used here | Source |
 |---|---|---|
 | Sleep-EDF Expanded v1.0.0 (Sleep Cassette) | 135 recordings / 72 subjects, Fpz-Cz + Pz-Oz @ 100 Hz | PhysioNet, DOI [10.13026/C2X676](https://doi.org/10.13026/C2X676) |
-| ISRUC-Sleep | 40 subjects, one night each, 6 EEG channels @ 200 Hz | DOI [10.1016/j.cmpb.2015.10.013](https://doi.org/10.1016/j.cmpb.2015.10.013) |
+| ISRUC-Sleep | 40 requested, 39 analysed (6 EEG channels at 200 Hz), 18 in the transfer subset (F3 and O1) | DOI [10.1016/j.cmpb.2015.10.013](https://doi.org/10.1016/j.cmpb.2015.10.013) |
 | DREAMS Patients | 27 recordings, 2 channels, 5-s labels aggregated to 30-s epochs | Zenodo, DOI [10.5281/zenodo.2650142](https://doi.org/10.5281/zenodo.2650142) |
 
 Path arguments used by the pipeline:
@@ -123,8 +123,8 @@ Path arguments used by the pipeline:
 
 ### Full pipeline
 
-The canonical run on a Linux workstation (19 steps: evaluation on all three databases, all
-ablations, statistical tests and every figure/table generator):
+The original 19-step workflow runs on Linux. The manuscript also uses the separate
+five-seed, figure and post hoc analyses described below.
 
 ```bash
 cd code
@@ -209,10 +209,33 @@ which lists each required input and its path.
 | DeepSleepNet | deep | re-implementation of the dual-branch CNN encoder, without the bi-LSTM layer |
 | SSC-SleepNet | deep | compact CNN–Transformer baseline implemented here; no published counterpart |
 
-**Implementation notes.** All three deep baselines are re-implementations in which the recurrent
-sequence layer is omitted, so every epoch is classified independently; none of them uses
-sequence-level smoothing. They therefore measure representation quality under the same
-epoch-wise decision rule, not the accuracy of the original published architectures.
+**Implementation notes.** The two CNN baselines implement the convolutional stages of
+TinySleepNet and DeepSleepNet. The historical key `SSC-SleepNet` selects the in-house
+CNN–Transformer. Each model classifies individual epochs. On Sleep-EDF the five-seed
+comparison capped the two CNNs at 150 training epochs and the CNN–Transformer at 200.
+The ISRUC and DREAMS comparisons, timing runs and noise experiment used a cap of
+300. The transfer CNN and its matched F3/O1 comparator used 150.
+
+## Reproduce the paired comparisons and sensitivity analyses
+
+From the repository root, use the five-seed aggregate for the Sleep-EDF deep
+comparators in Table 3. The RF rows use the main evaluation.
+
+```bash
+python code/recompute_wilcoxon_main_runs.py \
+        --sleep-edf results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv \
+        --isruc results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv \
+        --dreams results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv \
+        --fair-sleepedf results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv \
+        --out results/common/brb_recheck
+python code/check_brb_posthoc.py
+```
+
+[Tables S12 and S13](results/common/brb_recheck/posthoc/README.md) distinguish
+recording resets from resets at internal gaps, and compare frozen transfer with
+out-of-fold prediction on the same F3/O1 inputs. Figure 8 retains the original
+six-derivation within-database reference. The checks also recompute the influence
+of omitting each participant's test scores on selected mean differences.
 
 ---
 
@@ -242,6 +265,8 @@ when matching the output to the manuscript.
 | 7 | `fig7` | `fig7_noise.pdf` |
 | 8 | `fig6` | `fig6_transfer.pdf` |
 | 9 | `fig8` | `fig8_efficiency.pdf` |
+
+Figure 5g–i use a 0–100% scale so that all 1,104 participant-by-band scores are in range.
 
 Figure 1 is a schematic. Its input counts refer to the main comparison.
 The band analysis uses two derivations in each database. The study tests

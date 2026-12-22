@@ -1,18 +1,17 @@
 #!/usr/bin/env python
 """BRB recheck: subject-level Wilcoxon tests recomputed from the MAIN runs.
 
-Background (BRB投稿前修改完善方案_2026-12-18.md, §3.1): Table 6 of the BRB
-mancript took the Sleep-EDF deep rows and the RF row from the fair-baseline
-run (class_weight=none), whereas Table 2/§2.4 describe the main-run RF
-(class_weight=balanced_subsample).  This script recomputes every comparison
-from the main-run per-subject files so that all rows point to one run.
+Table 3 compares the six other methods with SCA-FBTS. The Sleep-EDF
+deep rows use the five-seed participant means, while RF and the other
+classical models come from the main evaluation.
 
-Usage (workstation):
+Usage (from the repository root):
     python code/recompute_wilcoxon_main_runs.py \
         --sleep-edf results/sleep_edf/sleep_evaluation_subjects_sleepedf_20261122_113149.csv \
-        --isruc      results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv \
-        --dreams     results/dreams/sleep_evaluation_subjects_dreams_20261120_160951.csv \
-        --out       results/common/brb_recheck
+        --isruc results/isruc/sleep_evaluation_subjects_isruc_20261201_022312.csv \
+        --dreams results/dreams/sleep_evaluation_subjects_dreams_20261120_201036.csv \
+        --fair-sleepedf results/common/_fair5seed_subjects/sleep_evaluation_subjects_fair5seed.csv \
+        --out results/common/brb_recheck
 """
 import argparse
 import datetime as dt
@@ -23,7 +22,7 @@ import pandas as pd
 from scipy.stats import wilcoxon
 
 REF = "SCA-FBTS"
-COMPARATORS = [  # (main-run name, label used in Table 6)
+COMPARATORS = [  # (main-run name, label used in Table 3)
     ("TinySleepNet", "TinySleepNet-inspired"),
     ("DeepSleepNet", "DeepSleepNet-inspired"),
     ("SSC-SleepNet", "CNN-Transformer"),
@@ -63,7 +62,7 @@ def wilcoxon_safe(a, b):
 def analyse(df, name, deep_override=None):
     """deep_override: optional DataFrame (fair-run per_subject_metrics) whose
     seed-averaged rows replace the deep comparators of Sleep-EDF, so that
-    Table 6 deep rows come from the same run as the Table 2 deep rows."""
+    Table 3 deep rows come from the same run as the Table 2 deep rows."""
     df = df.copy()
     df["algorithm"] = df["algorithm"].str.strip().replace(ALIASES)
     present = sorted(df["algorithm"].unique())
@@ -120,7 +119,7 @@ def main():
         res["source"] = path + (" + " + a.fair_sleepedf if (fair is not None and name == "Sleep-EDF") else "")
         frames.append(res)
     res = pd.concat(frames, ignore_index=True)
-    # Bonferroni as in Table 6 (six comparisons per database and metric)
+    # Bonferroni as in Table 3 (six comparisons per database and metric)
     alpha = 0.05 / 6
     res["bonferroni_alpha"] = alpha
     res["significant"] = res["p_raw"] < alpha
@@ -129,7 +128,7 @@ def main():
     res["significant_raw_only"] = (res["p_raw"] < 0.05) & ~res["significant"]
     res.to_csv(os.path.join(out, "wilcoxon_main_runs.csv"), index=False)
 
-    # LaTeX body in the exact layout of Table 6 (accuracy mean, p, macro-F1 mean, p)
+    # LaTeX body in the exact layout of Table 3 (accuracy mean, p, macro-F1 mean, p)
     lines = []
     for ds, indent in [("Sleep-EDF", "          "), ("ISRUC", "      "), ("DREAMS", "       ")]:
         sub = res[res.dataset == ds]

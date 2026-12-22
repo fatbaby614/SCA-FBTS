@@ -808,7 +808,7 @@ def bands_figure():
     lobo = pd.read_csv(RESULTS / "common/brb_recheck/band_stage_summary/20261221_085417/lobo_vs_full.csv")
     stats = pd.read_csv(ATTR / "fold_stats_ddof1.csv")
     stats = stats[stats.analysis == "band"].set_index(["dataset", "config"])
-    fig = plt.figure(figsize=(WIDTH, 7.3))
+    fig = plt.figure(figsize=(WIDTH, 7.85))
     # left=.105 (was .07): panel (d) band tick labels were clipped at the figure edge (review 2026-12-21)
     gs = fig.add_gridspec(3, 3, height_ratios=[1, .8, 1], hspace=.55, wspace=.22, left=.105, right=.93, top=.95, bottom=.1)
     heat = []
@@ -820,7 +820,7 @@ def bands_figure():
         bars_with_dots(ax, np.arange(8), [-sub.loc[b, "d_acc_pp"] for b in BAND_ORDER],
                        [(wide["all_bands"] - wide[f"no_{b}"]).dropna().to_numpy() for b in BAND_ORDER], TEAL)
         ax.axhline(0, color=INK, lw=.6, zorder=1)
-        ax.set_xticks(range(8)), ax.set_xticklabels(BAND_LABELS, fontsize=6.3, rotation=90)
+        ax.set_xticks(range(8)), ax.set_xticklabels(BAND_LABELS, fontsize=7.0, rotation=90)
         ax.tick_params(axis="x", length=0, pad=1)
         ax.set_title(title)
         ax.set_xlim(-.7, 7.7)
@@ -835,7 +835,7 @@ def bands_figure():
             for j in range(5):
                 t = im.norm(mat[i, j])  # white text on the saturated cells
                 ax.text(j, i, f"{mat[i, j]:+.1f}" if abs(mat[i, j]) >= .05 else "0.0", ha="center", va="center",
-                        fontsize=5.4, color="white" if t > .75 or t < .25 else INK)
+                        fontsize=7.1, color="white" if t > .75 or t < .25 else INK)
         ax.set_xticks(range(5)), ax.set_xticklabels(STAGES)
         ax.set_yticks(range(8))
         ax.set_yticklabels(BAND_LABELS if k == 0 else [])
@@ -855,10 +855,10 @@ def bands_figure():
         if k == 0:
             ax.legend(handles=[Line2D([], [], color=INK, ls="--", label="all eight bands"),
                                Line2D([], [], color=INK, ls=":", label="majority class")],
-                      loc="upper right", fontsize=6.5)
-        ax.set_xticks(range(8)), ax.set_xticklabels(BAND_LABELS, fontsize=6.3, rotation=90)
+                      loc="upper right", fontsize=6.8, frameon=False, borderaxespad=.2, labelspacing=.25)
+        ax.set_xticks(range(8)), ax.set_xticklabels(BAND_LABELS, fontsize=7.0, rotation=90)
         ax.tick_params(axis="x", length=0, pad=1)
-        ax.set_ylim(15, 95), ax.set_xlim(-.7, 7.7)
+        ax.set_ylim(0, 100), ax.set_xlim(-.7, 7.7)
         if k == 0:
             ax.set_ylabel("Single-band accuracy (%)")
         label(ax, "ghi"[k])
