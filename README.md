@@ -235,8 +235,9 @@ d40bed3 adds the ablation per-fold/per-subject metrics with the paired Dâˆ’B/Dâˆ
 (`results/phase2/ablation_matrix/sleep_edf/20261123_093953/`), the stage-sensitivity and
 N1-protection inputs (`results/jsr/`) and the corrected Fig. 9 error-bar input. Trained model
 weights, per-realisation noise outputs and the per-epoch predictions of the five-seed deep
-baselines are not stored; those runs are reproduced by the scripts. The version cited in the
-manuscript's Data availability statement is d40bed3.
+baselines are not stored; those runs are reproduced by the scripts. Snapshot 8d14fd5 renames the
+Fig. 9 size axis to a model size estimate (MiB) and drops the unused columns of its input file;
+it is the version cited in the manuscript's Data availability statement.
 
 ---
 
