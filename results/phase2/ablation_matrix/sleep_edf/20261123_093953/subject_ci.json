@@ -1,0 +1,212 @@
+{
+  "A": {
+    "macro_f1": {
+      "metric": "macro_f1",
+      "n_subjects": 135,
+      "point": 0.39277001326109484,
+      "ci_low": 0.3764878194962721,
+      "ci_high": 0.4087464971634119
+    },
+    "accuracy": {
+      "metric": "accuracy",
+      "n_subjects": 135,
+      "point": 0.5925719330566265,
+      "ci_low": 0.5735092431159481,
+      "ci_high": 0.6108997527518728
+    },
+    "n1_f1": {
+      "metric": "stage_N1_f1",
+      "n_subjects": 135,
+      "point": 0.04161098456290888,
+      "ci_low": 0.02924239567663636,
+      "ci_high": 0.05515104220112373
+    },
+    "rem_f1": {
+      "metric": "stage_REM_f1",
+      "n_subjects": 135,
+      "point": 0.19219294048869887,
+      "ci_low": 0.16488623112203687,
+      "ci_high": 0.22036687879690514
+    }
+  },
+  "B": {
+    "macro_f1": {
+      "metric": "macro_f1",
+      "n_subjects": 135,
+      "point": 0.5988087029274819,
+      "ci_low": 0.578590629575736,
+      "ci_high": 0.6183429126147948
+    },
+    "accuracy": {
+      "metric": "accuracy",
+      "n_subjects": 135,
+      "point": 0.7516912799014139,
+      "ci_low": 0.7354983091768104,
+      "ci_high": 0.7668752527203936
+    },
+    "n1_f1": {
+      "metric": "stage_N1_f1",
+      "n_subjects": 135,
+      "point": 0.2096083804889235,
+      "ci_low": 0.18715616370959193,
+      "ci_high": 0.23251222019744872
+    },
+    "rem_f1": {
+      "metric": "stage_REM_f1",
+      "n_subjects": 135,
+      "point": 0.5791046587937921,
+      "ci_low": 0.5416378781856482,
+      "ci_high": 0.615072627256578
+    }
+  },
+  "C": {
+    "macro_f1": {
+      "metric": "macro_f1",
+      "n_subjects": 135,
+      "point": 0.6093582372744946,
+      "ci_low": 0.5885694041113956,
+      "ci_high": 0.6288687901360057
+    },
+    "accuracy": {
+      "metric": "accuracy",
+      "n_subjects": 135,
+      "point": 0.75633266436714,
+      "ci_low": 0.7374875819077605,
+      "ci_high": 0.7734351003155474
+    },
+    "n1_f1": {
+      "metric": "stage_N1_f1",
+      "n_subjects": 135,
+      "point": 0.20660927321977018,
+      "ci_low": 0.18610257742218358,
+      "ci_high": 0.22771983022214407
+    },
+    "rem_f1": {
+      "metric": "stage_REM_f1",
+      "n_subjects": 135,
+      "point": 0.6051741453733605,
+      "ci_low": 0.5698622179937457,
+      "ci_high": 0.6382159497460257
+    }
+  },
+  "D": {
+    "macro_f1": {
+      "metric": "macro_f1",
+      "n_subjects": 135,
+      "point": 0.6163679145438199,
+      "ci_low": 0.5952394586879785,
+      "ci_high": 0.6367010509506216
+    },
+    "accuracy": {
+      "metric": "accuracy",
+      "n_subjects": 135,
+      "point": 0.7624358026064888,
+      "ci_low": 0.744403634922946,
+      "ci_high": 0.7787038439319955
+    },
+    "n1_f1": {
+      "metric": "stage_N1_f1",
+      "n_subjects": 135,
+      "point": 0.2209525873373305,
+      "ci_low": 0.19916564100356798,
+      "ci_high": 0.24273652053077818
+    },
+    "rem_f1": {
+      "metric": "stage_REM_f1",
+      "n_subjects": 135,
+      "point": 0.6099046321305642,
+      "ci_low": 0.5728189363999935,
+      "ci_high": 0.6444995775888163
+    }
+  },
+  "E": {
+    "macro_f1": {
+      "metric": "macro_f1",
+      "n_subjects": 135,
+      "point": 0.6264240079891131,
+      "ci_low": 0.6050304475183034,
+      "ci_high": 0.6467621131289726
+    },
+    "accuracy": {
+      "metric": "accuracy",
+      "n_subjects": 135,
+      "point": 0.7574427757544253,
+      "ci_low": 0.7391073959013729,
+      "ci_high": 0.7741836115682605
+    },
+    "n1_f1": {
+      "metric": "stage_N1_f1",
+      "n_subjects": 135,
+      "point": 0.2700233512539434,
+      "ci_low": 0.2468244533320424,
+      "ci_high": 0.2935723251338338
+    },
+    "rem_f1": {
+      "metric": "stage_REM_f1",
+      "n_subjects": 135,
+      "point": 0.6072877832283197,
+      "ci_low": 0.5690862284479231,
+      "ci_high": 0.6428351550547132
+    }
+  },
+  "F": {
+    "macro_f1": {
+      "metric": "macro_f1",
+      "n_subjects": 135,
+      "point": 0.6197881863960417,
+      "ci_low": 0.597434282217049,
+      "ci_high": 0.6410264901802459
+    },
+    "accuracy": {
+      "metric": "accuracy",
+      "n_subjects": 135,
+      "point": 0.7708122103002794,
+      "ci_low": 0.7518857154898511,
+      "ci_high": 0.7878887177233408
+    },
+    "n1_f1": {
+      "metric": "stage_N1_f1",
+      "n_subjects": 135,
+      "point": 0.2214221148814585,
+      "ci_low": 0.19427399984386462,
+      "ci_high": 0.2495655016527872
+    },
+    "rem_f1": {
+      "metric": "stage_REM_f1",
+      "n_subjects": 135,
+      "point": 0.6484286098612868,
+      "ci_low": 0.6051580013801086,
+      "ci_high": 0.6883070689816005
+    }
+  },
+  "G": {
+    "macro_f1": {
+      "metric": "macro_f1",
+      "n_subjects": 135,
+      "point": 0.6296189114671271,
+      "ci_low": 0.606880247103172,
+      "ci_high": 0.6513075238107703
+    },
+    "accuracy": {
+      "metric": "accuracy",
+      "n_subjects": 135,
+      "point": 0.7636709713575164,
+      "ci_low": 0.7447959285597071,
+      "ci_high": 0.780819862411774
+    },
+    "n1_f1": {
+      "metric": "stage_N1_f1",
+      "n_subjects": 135,
+      "point": 0.2984238988879737,
+      "ci_low": 0.27314232947562095,
+      "ci_high": 0.32420351579863643
+    },
+    "rem_f1": {
+      "metric": "stage_REM_f1",
+      "n_subjects": 135,
+      "point": 0.6268923660141552,
+      "ci_low": 0.5837936546265478,
+      "ci_high": 0.6671263697588141
+    }
+  }
+}

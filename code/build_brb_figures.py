@@ -295,8 +295,10 @@ def workflow():
            fontsize=6.8, color="#5a6670", style="italic")
 
     # ---- (b) five evaluation axes ------------------------------------------
+    # 2026-12-22 来源：第四轮复核——图内文字 "one component per step" 与图注不一致（B→D 同时差在表示与
+    # 标准化），改为 "Prespecified contrasts across arms A–G"。
     axes_ = [("Algorithms", "6 baselines · subject-wise\n5-fold CV · Wilcoxon", algo_icon),
-             ("Ablation", "Arms A–G, one\ncomponent per step", ablation_icon),
+             ("Ablation", "Prespecified contrasts\nacross arms A–G", ablation_icon),
              ("Frequency bands", "Leave-one-band-out ·\nsingle-band runs", bandlobo_icon),
              ("Channels", "Leave-one-out ·\n6 / 2 / 1 channels", head_icon),
              ("Stress tests", "Noise 20/10/5 dB ·\nzero-shot transfer", stress_icon)]
@@ -486,6 +488,15 @@ def efficiency():
     order = list(df.algorithm.map(lambda s: ["SCA-FBTS", "HandcraftedFeatures+RF", "TinySleepNet", "DeepSleepNet",
                                              "SSC-SleepNet", "RiemannTangentSpace", "MDM"].index(s)))
     df = df.iloc[order].reset_index(drop=True)
+    # 2026-12-22 来源：第四轮复核——深度模型 (5 seed × 5 fold = 25 runs) 的 accuracy 均值与样本 SD
+    # 均取自逐折表 results/phase2/fair_baseline/sleep_edf/20261123_093953/per_fold_metrics.csv
+    # (std ddof=1)，与 Table 2 同一估计量；单种子行沿用五折汇总 CSV (population SD)。
+    # 公开绘图输入 CSV (fig_efficiency_input_sleepedf_20261202.csv) 的 accuracy_std 已同步更新。
+    per_fold = pd.read_csv(FAIR / "per_fold_metrics.csv")
+    deep = df.algorithm.isin(["TinySleepNet", "DeepSleepNet", "SSC-SleepNet"]).to_numpy()
+    g = per_fold.groupby("algo").accuracy
+    df.loc[deep, "accuracy_mean"] = df.loc[deep, "algorithm"].map(g.mean())
+    df.loc[deep, "accuracy_std"] = df.loc[deep, "algorithm"].map(g.std(ddof=1))
     acc, sd = df.accuracy_mean.to_numpy() * 100, df.accuracy_std.to_numpy() * 100
     size, ttime = df.model_size_mb_mean.to_numpy(), df.train_time_mean.to_numpy()
     lsize = np.log10(size)

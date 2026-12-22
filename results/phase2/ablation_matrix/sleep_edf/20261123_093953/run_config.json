@@ -1,0 +1,90 @@
+{
+  "dataset": "sleep_edf",
+  "variants": {
+    "A": {
+      "features": "broadband_tangent",
+      "class_weight": null,
+      "smoothing": false,
+      "n1": false
+    },
+    "B": {
+      "features": "band_cov_euclid",
+      "class_weight": null,
+      "smoothing": false,
+      "n1": false
+    },
+    "C": {
+      "features": "band_power",
+      "class_weight": null,
+      "smoothing": false,
+      "n1": false
+    },
+    "D": {
+      "features": "band_tangent",
+      "class_weight": null,
+      "smoothing": false,
+      "n1": false
+    },
+    "E": {
+      "features": "band_tangent",
+      "class_weight": "balanced",
+      "smoothing": false,
+      "n1": false
+    },
+    "F": {
+      "features": "band_tangent",
+      "class_weight": "balanced",
+      "smoothing": true,
+      "n1": false
+    },
+    "G": {
+      "features": "band_tangent",
+      "class_weight": "balanced",
+      "smoothing": true,
+      "n1": true
+    }
+  },
+  "k_features": 100,
+  "smoothing_window": 3,
+  "seed": 42,
+  "n_splits": 5,
+  "subjects": 72,
+  "n_epochs": 166513,
+  "frequency_bands": [
+    [
+      0.5,
+      4
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      14,
+      20
+    ],
+    [
+      20,
+      30
+    ]
+  ],
+  "protocol": "dimension-controlled ablation, plan \u00a73.5; band filtering computed once per fold and shared by B/C/D",
+  "dimension_note": "raw dims differ by construction and are recorded per fold; SelectKBest caps all variants at k_features; sensitivity analysis over k recommended when raw dims < k (report k_used).",
+  "quick": false
+}

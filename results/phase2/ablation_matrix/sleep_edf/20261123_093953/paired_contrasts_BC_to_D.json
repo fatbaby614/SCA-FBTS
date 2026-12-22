@@ -1,0 +1,21 @@
+{
+ "created": "2026-11-27 13:30:30",
+ "source_per_subject": "/mnt/data1/home/tanhuang/code/EEG_code/Sleep-algorithms/results/phase2/ablation_matrix/sleep_edf/20261123_093953/per_subject_metrics.csv",
+ "source_per_fold": "/mnt/data1/home/tanhuang/code/EEG_code/Sleep-algorithms/results/phase2/ablation_matrix/sleep_edf/20261123_093953/per_fold_metrics.csv",
+ "contrasts": [
+  "D-B",
+  "D-C"
+ ],
+ "metrics": [
+  "accuracy",
+  "macro_f1",
+  "cohen_kappa"
+ ],
+ "night_merge_rule": "n_epochs-weighted mean over the recordings of a subject; for accuracy this equals pooling all held-out epochs of the subject. A subject with one night simply contributes that recording.",
+ "subject_ci": "percentile bootstrap, n_boot=10000, seed=12345 (phase2_common.subject_bootstrap_ci)",
+ "estimands": {
+  "subject_paired": "mean over subjects of per-subject delta (D - B/C)",
+  "fold_mean": "mean over folds of variant metric, then D - B/C (the estimand of the manuscript ablation table)"
+ },
+ "n_subjects": 72
+}
