@@ -230,8 +230,13 @@ but the artefacts backing the manuscript are committed: out-of-fold predictions 
 9.615 ms per 30-s epoch inference. Nothing in this repository is hand-entered: every value is
 written by the scripts in `code/`. The manuscript's tables and figures were checked against
 repository snapshot 85821a1 (third-round recheck); snapshot a216865 adds the figure input
-files and the unified confusion-matrix archive needed to regenerate every figure. The version
-cited at submission is recorded in the manuscript's Data availability statement.
+files and the unified confusion-matrix archive needed to regenerate every figure; snapshot
+d40bed3 adds the ablation per-fold/per-subject metrics with the paired D−B/D−C contrasts
+(`results/phase2/ablation_matrix/sleep_edf/20261123_093953/`), the stage-sensitivity and
+N1-protection inputs (`results/jsr/`) and the corrected Fig. 9 error-bar input. Trained model
+weights, per-realisation noise outputs and the per-epoch predictions of the five-seed deep
+baselines are not stored; those runs are reproduced by the scripts. The version cited in the
+manuscript's Data availability statement is d40bed3.
 
 ---
 
