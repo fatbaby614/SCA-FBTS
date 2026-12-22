@@ -1,0 +1,67 @@
+{
+ "generated_at": "2026-12-21",
+ "stage_order": [
+  "W",
+  "N1",
+  "N2",
+  "N3",
+  "REM"
+ ],
+ "source_files": [
+  "oof_predictions_isruc_SCA-FBTS_20261201_035905.npz"
+ ],
+ "models": {
+  "oof_predictions_isruc_SCA-FBTS_20261201_035905.npz": {
+   "n_epochs": 35366,
+   "n_subjects": 39,
+   "accuracy": 0.7132,
+   "kappa": 0.6302,
+   "macro_f1": 0.6816,
+   "balanced_accuracy": 0.6819,
+   "per_stage_f1": {
+    "W": 0.8275,
+    "N1": 0.3954,
+    "N2": 0.7031,
+    "N3": 0.8189,
+    "REM": 0.6631
+   },
+   "confusion_matrix": [
+    [
+     8591,
+     940,
+     361,
+     25,
+     432
+    ],
+    [
+     935,
+     1853,
+     1143,
+     80,
+     583
+    ],
+    [
+     468,
+     1043,
+     6810,
+     1074,
+     418
+    ],
+    [
+     100,
+     39,
+     818,
+     4902,
+     19
+    ],
+    [
+     322,
+     903,
+     427,
+     13,
+     3067
+    ]
+   ]
+  }
+ }
+}

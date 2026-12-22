@@ -1,0 +1,67 @@
+{
+ "generated_at": "2026-12-21",
+ "stage_order": [
+  "W",
+  "N1",
+  "N2",
+  "N3",
+  "REM"
+ ],
+ "source_files": [
+  "oof_predictions_dreams_SCA-FBTS_20261201_041947.npz"
+ ],
+ "models": {
+  "oof_predictions_dreams_SCA-FBTS_20261201_041947.npz": {
+   "n_epochs": 28075,
+   "n_subjects": 27,
+   "accuracy": 0.7208,
+   "kappa": 0.5854,
+   "macro_f1": 0.596,
+   "balanced_accuracy": 0.5744,
+   "per_stage_f1": {
+    "W": 0.7803,
+    "N1": 0.2212,
+    "N2": 0.8091,
+    "N3": 0.572,
+    "REM": 0.5975
+   },
+   "confusion_matrix": [
+    [
+     6492,
+     377,
+     403,
+     2,
+     103
+    ],
+    [
+     657,
+     478,
+     808,
+     1,
+     332
+    ],
+    [
+     1439,
+     549,
+     10700,
+     311,
+     176
+    ],
+    [
+     161,
+     3,
+     1036,
+     1013,
+     1
+    ],
+    [
+     513,
+     638,
+     328,
+     1,
+     1553
+    ]
+   ]
+  }
+ }
+}

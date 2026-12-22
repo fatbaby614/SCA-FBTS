@@ -308,9 +308,11 @@ def workflow():
 
 
 # ----------------------------------------------------------------------------- Fig. 3
-OOF_JSON = {"sleep_edf": RESULTS / "common/oof_confusion_matrices/sleep_edf_oof_confusion_20261123_093032.json",
-            "isruc": RESULTS / "common/oof_confusion_matrices/isruc_oof_confusion_20261201_041950.json",
-            "dreams": RESULTS / "common/oof_confusion_matrices/dreams_oof_confusion_20261201_041950.json"}
+# 2026-12-21: matrices recomputed from the full-model OOF predictions (REF_OOF files),
+# so Fig. 3 and Supplementary Table S1 share one archive with the band/channel analyses.
+OOF_JSON = {"sleep_edf": RESULTS / "common/oof_confusion_matrices/sleep_edf_oof_confusion_20261123_093032_full.json",
+            "isruc": RESULTS / "common/oof_confusion_matrices/isruc_oof_confusion_20261201_041950_full.json",
+            "dreams": RESULTS / "common/oof_confusion_matrices/dreams_oof_confusion_20261201_041950_full.json"}
 DS_TITLE = {"sleep_edf": "(a) Sleep-EDF", "isruc": "(b) ISRUC-Sleep", "dreams": "(c) DREAMS"}
 
 

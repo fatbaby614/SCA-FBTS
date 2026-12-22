@@ -17,6 +17,7 @@ tqdm==4.67.1
 mne==1.11.0
 pyriemann==0.12
 skorch==1.4.0
+pyedflib>=0.1.30  # ISRUC EDF loading in the data-loader scripts
 
 # NOTE: braindecode 1.7.0 requires torch; the project code expects the
 # EEGNetv4-compatible API (braindecode >= 1.x renamed it to EEGNet).

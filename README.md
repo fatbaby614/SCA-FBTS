@@ -173,9 +173,14 @@ Every artifact in `results/` is produced by a standalone script, for example:
 
 ```bash
 python code/generate_efficiency_vs_accuracy.py \
-    --csv results/sleep_edf/sleep_evaluation_summary_sleepedf_20260907_022941.csv \
+    --csv results/common/fig_efficiency_input_sleepedf_20261202.csv \
     --output results/common
 ```
+
+The direct inputs of every manuscript figure (Figures 2, 4, 5, 7, 8, 9)
+are committed under `results/`; if a script in `code/` reports a missing
+file, check `results/common/brb_recheck/revision3/input_inventory_85821a1.csv`,
+which lists each required input and its path.
 
 ---
 
@@ -188,8 +193,9 @@ python code/generate_efficiency_vs_accuracy.py \
   (α = 0.05/6 ≈ 0.0083 for the six paired comparisons) and a **Friedman** test across the
   seven algorithms.
 - Reference points, feature-selection statistics, class weights and calibration are all fitted
-  inside the training folds; the main runs use a fixed seed of 42, and the deep baselines are
-  trained with five seeds (42–46).
+  inside the training folds; the main runs use a fixed seed of 42. On Sleep-EDF the deep
+  baselines are additionally trained with five seeds (42–46); the ISRUC and DREAMS runs use
+  seed 42 only.
 
 ## Compared algorithms
 
@@ -222,8 +228,9 @@ but the artefacts backing the manuscript are committed: out-of-fold predictions 
 `results/common/algorithm_efficiency_table.csv` reports SCA-FBTS at
 76.63 % overall accuracy with κ = 0.679 and macro-F1 = 0.697, a 13.6 MB serialised model and
 9.615 ms per 30-s epoch inference. Nothing in this repository is hand-entered: every value is
-written by the scripts in `code/`. The numbers in the manuscript correspond to repository
-snapshot d4a0064.
+written by the scripts in `code/`. The manuscript's tables and figures were checked against
+repository snapshot 85821a1 and its committed result files (see the Data availability
+statement in the manuscript for the version cited at submission).
 
 ---
 
