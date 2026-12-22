@@ -39,7 +39,10 @@ def apply_bandpass_filter(data, low_freq, high_freq, fs):
 
 
 class SCA_FBTS:
-    """SCA-FBTS: Sleep Context-Aware Filter Bank Tangent Space algorithm for EEG sleep staging.
+    """SCA-FBTS: Spatial Covariance-based Adaptive Filter-Bank Tangent Space.
+
+    The eight default bands are fixed. The adaptive smoothing step preserves
+    initial N1 predictions.
     
     This algorithm combines multi-band filtering with Riemannian tangent space and
     temporal smoothing to improve sleep staging performance, especially for N1 detection.
@@ -52,20 +55,20 @@ class SCA_FBTS:
     
     Reference: Based on Filter Bank Tangent Space with added temporal smoothing module
     """
-    def __init__(self, n_bands=6, estimator='oas', metric='riemann', 
+    def __init__(self, n_bands=8, estimator='oas', metric='riemann',
                  classifier='svm', n_features=100, fs=100, 
                  freq_bands=None, temporal_smoothing=True, smoothing_window=3,
                  causal_smoothing=False):
         """Initialize SCA-FBTS classifier.
         
         Args:
-            n_bands: Number of frequency bands (default: 6)
+            n_bands: Legacy argument retained for compatibility. The band list sets the count.
             estimator: Covariance matrix estimator ('oas', 'lwf', 'scm', 'cov', 'corr')
             metric: Metric for tangent space projection ('riemann', 'euclid', 'logeuclid')
             classifier: Classifier to use ('lda', 'svm', 'rf')
             n_features: Number of features to select (default: 100)
             fs: Sampling frequency (default: 100)
-            freq_bands: Custom frequency bands (list of tuples), overrides n_bands
+            freq_bands: Optional (low, high) pairs in Hz. Defaults to eight fixed bands.
             temporal_smoothing: Whether to apply temporal smoothing (default: True for SCA-FBTS)
             smoothing_window: Window size for temporal smoothing (default: 3)
             causal_smoothing: If False (default), a centered (zero-phase, i.e.
@@ -74,7 +77,6 @@ class SCA_FBTS:
                 (suitable for real-time monitoring). Setting causal_smoothing=True
                 implies temporal_smoothing=True.
         """
-        self.n_bands = n_bands
         self.estimator = estimator
         self.metric = metric
         self.fs = fs
@@ -99,6 +101,7 @@ class SCA_FBTS:
                 (20, 30),    # High beta
             ]
         
+        self.n_bands = len(self.freq_bands)
         self.cov_estimators = []
         self.ts_transformers = []
         self.feature_selector = None

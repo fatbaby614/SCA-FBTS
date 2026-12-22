@@ -205,6 +205,9 @@ class RiemannTangentSpace:
 
 class FilterBankTangentSpace:
     """Filter Bank Tangent Space algorithm for EEG classification.
+
+    The SCA-FBTS benchmark (Spatial Covariance-based Adaptive Filter-Bank
+    Tangent Space) uses fixed bands and adaptive N1 protection during smoothing.
     
     This algorithm combines multi-band filtering with Riemannian tangent space:
     1. Apply bandpass filters to multiple frequency bands
@@ -216,20 +219,20 @@ class FilterBankTangentSpace:
     
     Reference: Combines ideas from FBCSP and Riemannian Tangent Space
     """
-    def __init__(self, n_bands=6, estimator='oas', metric='riemann', 
+    def __init__(self, n_bands=8, estimator='oas', metric='riemann',
                  classifier='svm', n_features=100, fs=100, 
                  freq_bands=None, temporal_smoothing=False, smoothing_window=3,
                  causal_smoothing=False, class_weight='balanced'):
         """Initialize Filter Bank Tangent Space classifier.
         
         Args:
-            n_bands: Number of frequency bands (default: 6)
+            n_bands: Legacy argument retained for compatibility. The band list sets the count.
             estimator: Covariance matrix estimator ('oas', 'lwf', 'scm', 'cov', 'corr')
             metric: Metric for tangent space projection ('riemann', 'euclid', 'logeuclid')
             classifier: Classifier to use ('lda', 'svm', 'rf')
             n_features: Number of features to select (default: 100)
             fs: Sampling frequency (default: 100)
-            freq_bands: Custom frequency bands (list of tuples), overrides n_bands
+            freq_bands: Optional (low, high) pairs in Hz. Defaults to eight fixed bands.
             temporal_smoothing: Whether to apply temporal smoothing (SCA-FBTS)
             smoothing_window: Window size for temporal smoothing (default: 3)
             causal_smoothing: If True, the smoothing window only includes the
@@ -241,7 +244,6 @@ class FilterBankTangentSpace:
         from pyriemann.tangentspace import TangentSpace
         from sklearn.feature_selection import SelectKBest, f_classif
         
-        self.n_bands = n_bands
         self.estimator = estimator
         self.metric = metric
         self.fs = fs
@@ -269,6 +271,7 @@ class FilterBankTangentSpace:
                 (20, 30),    # High beta
             ]
         
+        self.n_bands = len(self.freq_bands)
         self.cov_estimators = []
         self.ts_transformers = []
         self.feature_selector = None
@@ -970,10 +973,10 @@ class TinySleepNetClassifier:
 
 
 class _SSCSleepNet(nn.Module):
-    """SSC-SleepNet: Self-Supervised Contrastive SleepNet for EEG sleep staging (2025).
-    
-    A lightweight model that uses self-supervised contrastive learning to improve
-    sleep staging performance with limited labeled data.
+    """In-house CNN–Transformer for supervised, single-epoch sleep staging.
+
+    The legacy key SSC-SleepNet identifies this implementation.
+    Training uses cross-entropy without contrastive pretraining.
     """
     def __init__(self, n_channels, n_times, n_classes=5, d_model=32, n_heads=2, n_layers=2):
         super().__init__()
@@ -1020,10 +1023,10 @@ class _SSCSleepNet(nn.Module):
 
 
 class SSCSleepNet:
-    """SSC-SleepNet wrapper for sleep staging benchmarks (2025).
-    
-    Reference: 2025 model that combines self-supervised learning with contrastive
-    loss for improved sleep staging performance.
+    """Supervised training wrapper for the in-house CNN–Transformer.
+
+    The legacy key SSC-SleepNet identifies this implementation.
+    Training uses cross-entropy without contrastive pretraining.
     """
     def __init__(self, n_channels, n_times, n_classes=5, seed=RANDOM_STATE, class_weight=None):
         set_random_seeds(seed=seed, cuda=torch.cuda.is_available())

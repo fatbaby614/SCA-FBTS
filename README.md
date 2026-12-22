@@ -1,6 +1,6 @@
 # SCA-FBTS
 
-**Spatial Covariance-based Filter-Bank Tangent Space classification for automatic sleep staging from low-channel EEG.**
+**Spatial Covariance-based Adaptive Filter-Bank Tangent Space classification for automatic sleep staging from low-channel EEG.**
 
 SCA-FBTS is a deliberately lightweight and fully specified framework for 5-class sleep staging
 (Wake, N1, N2, N3, REM). It is assembled from standard, well-understood components — a fixed
@@ -37,8 +37,17 @@ Each 30-s epoch of multichannel EEG is processed in five stages:
    unsmoothed posterior.
 
 All reference points, standardisation statistics and model parameters are fitted on training-fold
-data only; hyperparameters are fixed in advance and never tuned on a test fold. See
-[code/sca_fbts.py](code/sca_fbts.py) for the implementation.
+data only. Hyperparameters are fixed in advance and never tuned on a test fold.
+The adaptive step preserves initial N1 decisions during smoothing. All eight passbands
+remain fixed throughout the main comparison.
+
+For the main benchmark, [evaluate_sleep.py](code/evaluate_sleep.py) uses the
+`SCA-FBTS` key in [get_algorithm](code/algorithms_collection.py) to construct
+`FilterBankTangentSpace` with N1-aware smoothing and a three-epoch window.
+[sca_fbts.py](code/sca_fbts.py) provides a standalone implementation.
+Both classes use the eight bands listed above by default. To change the filter bank,
+supply explicit `freq_bands` pairs in Hz. The legacy `n_bands` argument is accepted
+for compatibility. The instance reports the number of pairs actually used.
 
 ---
 
@@ -46,8 +55,8 @@ data only; hyperparameters are fixed in advance and never tuned on a test fold. 
 
 ```
 code/                            experiments, analyses and figure/table generators
-  sca_fbts.py                      proposed method (filter bank + tangent space + SVM + smoothing)
-  algorithms_collection.py         all compared algorithms, including the deep baselines
+  sca_fbts.py                      standalone SCA-FBTS implementation
+  algorithms_collection.py         benchmark implementation of SCA-FBTS and the baselines
   data_loader_sleep.py             Sleep-EDF / ISRUC / DREAMS loading and epoching
   evaluate_sleep.py                single-dataset evaluation with subject-wise cross-validation
   run_all_experiments.py           orchestrator for the full 19-step pipeline
@@ -211,7 +220,8 @@ which lists each required input and its path.
 
 **Implementation notes.** The two CNN baselines implement the convolutional stages of
 TinySleepNet and DeepSleepNet. The historical key `SSC-SleepNet` selects the in-house
-CNN–Transformer. Each model classifies individual epochs. On Sleep-EDF the five-seed
+CNN–Transformer trained with supervised cross-entropy and no contrastive pretraining.
+Each model classifies individual epochs. On Sleep-EDF the five-seed
 comparison capped the two CNNs at 150 training epochs and the CNN–Transformer at 200.
 The ISRUC and DREAMS comparisons, timing runs and noise experiment used a cap of
 300. The transfer CNN and its matched F3/O1 comparator used 150.
@@ -314,13 +324,13 @@ ablation contrasts, N1-protection inputs and corrected error bars for Figure 9.
 Snapshot `8d14fd5` clarified the model size units (MiB). The subsequent
 changes to Figures 1 and 4 use those same experimental results.
 
-## Citation
+## Software citation
 
 To cite the software, include the commit identifier of the version used.
 
 ```bibtex
 @misc{scafbts2026,
-  title        = {{SCA-FBTS}: Spatial Covariance-based Filter-Bank Tangent Space
+  title        = {{SCA-FBTS}: Spatial Covariance-based Adaptive Filter-Bank Tangent Space
                   Classification for Sleep Staging from Low-Channel {EEG}},
   author       = {Tan, Huang and Wang, Xinrong and Zhang, Li and Li, Xiangzhu and Yin, Guangqiang},
   year         = {2026},
