@@ -229,8 +229,9 @@ but the artefacts backing the manuscript are committed: out-of-fold predictions 
 76.63 % overall accuracy with κ = 0.679 and macro-F1 = 0.697, a 13.6 MB serialised model and
 9.615 ms per 30-s epoch inference. Nothing in this repository is hand-entered: every value is
 written by the scripts in `code/`. The manuscript's tables and figures were checked against
-repository snapshot 85821a1 and its committed result files (see the Data availability
-statement in the manuscript for the version cited at submission).
+repository snapshot 85821a1 (third-round recheck); snapshot a216865 adds the figure input
+files and the unified confusion-matrix archive needed to regenerate every figure. The version
+cited at submission is recorded in the manuscript's Data availability statement.
 
 ---
 
