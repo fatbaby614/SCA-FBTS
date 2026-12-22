@@ -505,10 +505,10 @@ def efficiency():
               .replace("DeepSleepNet-inspired CNN", "DeepSleepNet\ninspired CNN") for n in df.name]  # 2026-12-21 窄版换行，避让 panel (b) SCA-FBTS 点
     fig, ax = plt.subplots(1, 2, figsize=(WIDTH, 3.6))
     fig.subplots_adjust(left=.085, right=.985, bottom=.21, top=.88, wspace=.22)
-    print("\nFig. 8 efficiency (Sleep-EDF): name, acc %, size MB, train s/fold")
+    print("\nFig. 8 efficiency (Sleep-EDF): name, acc %, size MiB, train s/fold")
     for i, row in df.iterrows():
         print(f"  {row['name']:26s} {acc[i]:6.2f} ± {sd[i]:.2f}  {size[i]:10.5f}  {ttime[i]:9.1f}")
-    for k, (xs, xlabel, ss) in enumerate([(size, "Serialised model size (MB)", np.full(7, 30)),
+    for k, (xs, xlabel, ss) in enumerate([(size, "Model size estimate (MiB)", np.full(7, 30)),
                                           (ttime, "Training time per CV fold (s)", ms)]):
         a = ax[k]
         for i, name in enumerate(df.name):
